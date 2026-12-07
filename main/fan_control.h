@@ -17,6 +17,7 @@ class FanController {
   bool hasFault() const { return fault_; }
 
   void adjustBase(int deltaRpm);
+  void setBase(int rpm);
   void requestManualPress(int direction);
 
   int baseRpm() const { return base_; }

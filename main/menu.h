@@ -10,13 +10,16 @@ enum class MenuAction : uint8_t {
   ZeroLevel,        // нула на равно място
   CalibrateFirst,   // нула с обръщане: първо измерване
   CalibrateSecond,  // нула с обръщане: второ измерване
+  ProfileReset,     // връща текущата култура към началните стойности
   FactoryReset,
   Exit,
 };
 
+using ValueGetter = int32_t* (*)();
+
 struct MenuItem {
   const char* label;
-  int32_t* value;  // nullptr = действие
+  ValueGetter value;  // nullptr = действие; иначе връща адреса на стойността (за културата - в активния профил)
   int32_t minValue;
   int32_t maxValue;
   int32_t step;
@@ -51,6 +54,7 @@ class Menu {
   int selected_ = 0;
   int calibrationStage_ = 0;
   bool resetConfirm_ = false;
+  bool profileResetConfirm_ = false;
   int resultIndex_ = -1;
   const char* resultText_ = "";
 };

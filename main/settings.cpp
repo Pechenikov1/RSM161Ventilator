@@ -1,27 +1,56 @@
 #include "settings.h"
 
+#include <algorithm>
+
 #include "esp_log.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 
 namespace {
-constexpr int32_t SETTINGS_VERSION = 2;
+constexpr int32_t SETTINGS_VERSION = 3;
 constexpr const char* NVS_NAMESPACE = "fanctl";
 constexpr const char* NVS_KEY = "cfg";
 constexpr const char* TAG = "settings";
+
+// Начални стойности по култури - ОРИЕНТИРОВЪЧНИ, настройват се на място.
+// {база, мин, макс, нагоре об/гр, надолу об/гр, мъртва зона 0.1 гр, макс. корекция}
+constexpr CropProfile DEFAULT_PROFILES[PROFILE_COUNT] = {
+    {900, 500, 1200, 15, 15, 10, 150},   // Пшеница
+    {850, 500, 1150, 15, 15, 10, 150},   // Ечемик
+    {750, 400, 1050, 12, 12, 10, 120},   // Слънчоглед
+    {1000, 600, 1250, 15, 15, 10, 150},  // Царевица
+    {600, 350, 900, 10, 10, 10, 100},    // Рапица
+    {850, 500, 1100, 12, 12, 10, 120},   // Соя
+};
 }  // namespace
+
+const char* const PROFILE_NAMES[PROFILE_COUNT] = {
+    "Пшеница", "Ечемик", "Слънчоглед", "Царевица", "Рапица", "Соя",
+};
 
 Settings settings;
 
-// Началните стойности са ПРЕДПОЛОЖЕНИЯ - настройват се на място от менюто.
+CropProfile& activeProfile() {
+  settings.activeProfile = std::clamp<int32_t>(settings.activeProfile, 0, PROFILE_COUNT - 1);
+  return settings.profiles[settings.activeProfile];
+}
+
+const char* activeProfileName() {
+  return PROFILE_NAMES[std::clamp<int32_t>(settings.activeProfile, 0, PROFILE_COUNT - 1)];
+}
+
+void profileDefaults(int index) {
+  if (index >= 0 && index < PROFILE_COUNT) {
+    settings.profiles[index] = DEFAULT_PROFILES[index];
+  }
+}
+
 void settingsDefaults(Settings& target) {
   target.version = SETTINGS_VERSION;
-  target.gainUpRpmPerDeg = 15;
-  target.gainDownRpmPerDeg = 15;
-  target.angleDeadbandTenths = 10;  // 1.0 градус
-  target.maxCorrectionRpm = 150;
-  target.minRpm = 300;
-  target.maxRpm = 1300;
+  target.activeProfile = 0;
+  for (int i = 0; i < PROFILE_COUNT; ++i) {
+    target.profiles[i] = DEFAULT_PROFILES[i];
+  }
   target.rpmToleranceRpm = 20;
   target.baseStepRpm = 10;
   target.pressMs = 150;
@@ -29,7 +58,6 @@ void settingsDefaults(Settings& target) {
   target.filterTenthsS = 20;  // 2.0 s
   target.forwardAxis = AXIS_POS_X;
   target.pitchZeroHundredths = 0;
-  target.baseRpm = 800;
 }
 
 void settingsLoad() {
@@ -56,6 +84,7 @@ void settingsLoad() {
     settingsDefaults(settings);
     ESP_LOGI(TAG, "Фабрични настройки");
   }
+  activeProfile();  // проверява индекса
 }
 
 void settingsSave() {

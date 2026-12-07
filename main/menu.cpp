@@ -9,19 +9,37 @@ namespace {
 
 const char* const AXIS_NAMES[AXIS_COUNT] = {"+X", "-X", "+Y", "-Y"};
 
+// Стойности на активната култура
+int32_t* profileGainUp() { return &activeProfile().gainUpRpmPerDeg; }
+int32_t* profileGainDown() { return &activeProfile().gainDownRpmPerDeg; }
+int32_t* profileDeadband() { return &activeProfile().angleDeadbandTenths; }
+int32_t* profileMaxCorrection() { return &activeProfile().maxCorrectionRpm; }
+int32_t* profileMinRpm() { return &activeProfile().minRpm; }
+int32_t* profileMaxRpm() { return &activeProfile().maxRpm; }
+// Общи
+int32_t* activeIndex() { return &settings.activeProfile; }
+int32_t* tolerance() { return &settings.rpmToleranceRpm; }
+int32_t* baseStep() { return &settings.baseStepRpm; }
+int32_t* pressMs() { return &settings.pressMs; }
+int32_t* settleMs() { return &settings.settleMs; }
+int32_t* filterTenths() { return &settings.filterTenthsS; }
+int32_t* forwardAxis() { return &settings.forwardAxis; }
+
 const MenuItem MENU_ITEMS[] = {
-    {"Нагоре: намали", &settings.gainUpRpmPerDeg, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Надолу: увеличи", &settings.gainDownRpmPerDeg, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Мъртва зона", &settings.angleDeadbandTenths, 0, 50, 1, 1, "гр", nullptr, MenuAction::Saved},
-    {"Макс. корекция", &settings.maxCorrectionRpm, 0, 500, 10, 0, "об", nullptr, MenuAction::Saved},
-    {"Мин. обороти", &settings.minRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
-    {"Макс. обороти", &settings.maxRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
-    {"Толеранс", &settings.rpmToleranceRpm, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
-    {"Стъпка на базата", &settings.baseStepRpm, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
-    {"Натискане", &settings.pressMs, 50, 1000, 10, 0, "ms", nullptr, MenuAction::Saved},
-    {"Изчакване", &settings.settleMs, 300, 10000, 100, 0, "ms", nullptr, MenuAction::Saved},
-    {"Филтър наклон", &settings.filterTenthsS, 0, 100, 1, 1, "s", nullptr, MenuAction::Saved},
-    {"Ос напред", &settings.forwardAxis, 0, AXIS_COUNT - 1, 1, 0, "", AXIS_NAMES, MenuAction::AxisChanged},
+    {"Култура", activeIndex, 0, PROFILE_COUNT - 1, 1, 0, "", PROFILE_NAMES, MenuAction::Saved},
+    {"Нагоре: намали", profileGainUp, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
+    {"Надолу: увеличи", profileGainDown, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
+    {"Мъртва зона", profileDeadband, 0, 50, 1, 1, "гр", nullptr, MenuAction::Saved},
+    {"Макс. корекция", profileMaxCorrection, 0, 500, 10, 0, "об", nullptr, MenuAction::Saved},
+    {"Мин. обороти", profileMinRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
+    {"Макс. обороти", profileMaxRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
+    {"Култура: начални", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::ProfileReset},
+    {"Толеранс", tolerance, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
+    {"Стъпка на базата", baseStep, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
+    {"Натискане", pressMs, 50, 1000, 10, 0, "ms", nullptr, MenuAction::Saved},
+    {"Изчакване", settleMs, 300, 10000, 100, 0, "ms", nullptr, MenuAction::Saved},
+    {"Филтър наклон", filterTenths, 0, 100, 1, 1, "s", nullptr, MenuAction::Saved},
+    {"Ос напред", forwardAxis, 0, AXIS_COUNT - 1, 1, 0, "", AXIS_NAMES, MenuAction::AxisChanged},
     {"Нула (равно място)", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::ZeroLevel},
     {"Нула с обръщане", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::CalibrateFirst},
     {"Фабрични настройки", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::FactoryReset},
@@ -54,6 +72,7 @@ int Menu::itemCount() const {
 void Menu::resetStages() {
   calibrationStage_ = 0;
   resetConfirm_ = false;
+  profileResetConfirm_ = false;
   dirty_ = true;
 }
 
@@ -77,6 +96,9 @@ const char* Menu::label(int index) const {
   if (item.action == MenuAction::FactoryReset && resetConfirm_) {
     return "Натисни пак за нулиране";
   }
+  if (item.action == MenuAction::ProfileReset && profileResetConfirm_) {
+    return "Натисни пак за култура";
+  }
   return item.label;
 }
 
@@ -87,11 +109,15 @@ void Menu::formatValue(int index, char* buffer, size_t length) const {
     return;
   }
   if (item.value == nullptr) {
-    snprintf(buffer, length, "%s", "");
+    if (item.action == MenuAction::ProfileReset) {
+      snprintf(buffer, length, "%s", activeProfileName());
+    } else {
+      snprintf(buffer, length, "%s", "");
+    }
     return;
   }
 
-  const int32_t value = *item.value;
+  const int32_t value = *item.value();
   if (item.choices != nullptr) {
     const int32_t choice = std::clamp<int32_t>(value, item.minValue, item.maxValue);
     snprintf(buffer, length, "%s", item.choices[choice]);
@@ -111,8 +137,9 @@ MenuAction Menu::handle(int encoderDelta, bool click, bool longPress) {
 
   if (editing_) {
     if (encoderDelta != 0) {
-      const int32_t next = *item.value + encoderDelta * item.step;
-      *item.value = std::clamp<int32_t>(next, item.minValue, item.maxValue);
+      int32_t* value = item.value();
+      const int32_t next = *value + encoderDelta * item.step;
+      *value = std::clamp<int32_t>(next, item.minValue, item.maxValue);
       dirty_ = true;
     }
     if (click || longPress) {
@@ -161,6 +188,14 @@ MenuAction Menu::handle(int encoderDelta, bool click, bool longPress) {
       }
       resetConfirm_ = false;
       return MenuAction::FactoryReset;
+
+    case MenuAction::ProfileReset:
+      if (!profileResetConfirm_) {
+        profileResetConfirm_ = true;
+        return MenuAction::None;
+      }
+      profileResetConfirm_ = false;
+      return MenuAction::ProfileReset;
 
     default:
       return item.action;

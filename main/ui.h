@@ -14,6 +14,7 @@ struct MainScreenData {
   float pitchDeg;
   const char* directionText;
   const char* statusText;
+  const char* profileName;
 };
 
 namespace Ui {

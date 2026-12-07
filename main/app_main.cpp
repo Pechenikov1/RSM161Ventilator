@@ -47,6 +47,7 @@ uint32_t baseSaveRequestedMs = 0;
 bool baseSavePending = false;
 bool fullRedraw = true;
 float calibrationFirstDeg = 0.0f;
+int lastProfile = 0;
 
 void requestBaseSave(uint32_t now) {
   baseSavePending = true;
@@ -116,6 +117,15 @@ void handleMenuAction(MenuAction action, bool pitchValid) {
     case MenuAction::FactoryReset:
       settingsDefaults(settings);
       settingsSave();
+      lastProfile = settings.activeProfile;
+      fan.setBase(activeProfile().baseRpm);
+      menu.showResult("OK");
+      break;
+
+    case MenuAction::ProfileReset:
+      profileDefaults(settings.activeProfile);
+      fan.setBase(activeProfile().baseRpm);
+      settingsSave();
       menu.showResult("OK");
       break;
 
@@ -133,7 +143,7 @@ const char* directionText(float pitchDeg, bool pitchValid) {
   if (!pitchValid) {
     return "няма сензор";
   }
-  const float deadband = settings.angleDeadbandTenths / 10.0f;
+  const float deadband = activeProfile().angleDeadbandTenths / 10.0f;
   if (pitchDeg > deadband) {
     return "нагоре - по-слабо";
   }
@@ -141,6 +151,18 @@ const char* directionText(float pitchDeg, bool pitchValid) {
     return "надолу - по-силно";
   }
   return "равно";
+}
+
+// Смяна на културата: старата пази последната си база, новата зарежда своята
+void followProfileChange() {
+  if (settings.activeProfile == lastProfile) {
+    return;
+  }
+  if (lastProfile >= 0 && lastProfile < PROFILE_COUNT) {
+    settings.profiles[lastProfile].baseRpm = fan.baseRpm();
+  }
+  lastProfile = settings.activeProfile;
+  fan.setBase(activeProfile().baseRpm);
 }
 
 void loopOnce() {
@@ -172,6 +194,7 @@ void loopOnce() {
 
   if (menu.isOpen()) {
     handleMenuAction(menu.handle(encoderDelta, encoderClick, encoderHold), pitchValid);
+    followProfileChange();
   } else {
     if (encoderHold) {
       menu.open();
@@ -195,7 +218,7 @@ void loopOnce() {
   fan.update(now, imu.pitchDeg(), pitchValid, canRpm.rpm(), rpmValid);
 
   if (baseSavePending && now - baseSaveRequestedMs >= BASE_SAVE_DELAY_MS) {
-    settings.baseRpm = fan.baseRpm();
+    activeProfile().baseRpm = fan.baseRpm();
     settingsSave();
     baseSavePending = false;
   }
@@ -217,6 +240,7 @@ void loopOnce() {
       data.pitchDeg = imu.pitchDeg();
       data.directionText = directionText(imu.pitchDeg(), pitchValid);
       data.statusText = fan.statusText();
+      data.profileName = activeProfileName();
       Ui::showMain(data, fullRedraw);
     }
     fullRedraw = false;
@@ -237,6 +261,7 @@ void loopOnce() {
 
 extern "C" void app_main() {
   settingsLoad();
+  lastProfile = settings.activeProfile;
   fan.begin();  // изходите към оптроните - веднага в LOW
 
   const bool displayStarted = Ui::begin();

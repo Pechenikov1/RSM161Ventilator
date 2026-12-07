@@ -57,6 +57,7 @@ struct MainCache {
   int tiltHalfDegrees = 0;
   char direction[40] = "";
   char status[64] = "";
+  char profile[32] = "";
 };
 
 MainCache cache;
@@ -81,8 +82,8 @@ void drawHeader(const MainScreenData& data) {
     modeForeground = BLACK;
     modeBackground = GREEN;
   }
-  drawTextBox(0, 0, 220, 40, modeText, fontMedium, modeForeground, modeBackground, Align::Center);
-  fillRect(220, 0, 80, 40, COLOR_BG);
+  drawTextBox(0, 0, 170, 40, modeText, fontMedium, modeForeground, modeBackground, Align::Center);
+  drawTextBox(170, 0, 128, 40, data.profileName, fontSmall, YELLOW, COLOR_BG, Align::Center);
   drawTextBox(300, 0, 88, 40, "CAN", fontMedium, COLOR_TEXT,
               data.canOk ? DARKGREEN : RED, Align::Center);
   drawTextBox(392, 0, 88, 40, "IMU", fontMedium, COLOR_TEXT,
@@ -187,8 +188,10 @@ void Ui::showMain(const MainScreenData& data, bool forceFull) {
   }
 
   if (full || data.autoMode != cache.autoMode || data.fault != cache.fault ||
-      data.canOk != cache.canOk || data.imuOk != cache.imuOk) {
+      data.canOk != cache.canOk || data.imuOk != cache.imuOk ||
+      std::strcmp(data.profileName, cache.profile) != 0) {
     drawHeader(data);
+    snprintf(cache.profile, sizeof(cache.profile), "%s", data.profileName);
   }
 
   char text[64];

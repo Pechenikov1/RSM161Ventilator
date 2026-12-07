@@ -15,7 +15,7 @@ void FanController::begin() {
   releaseOutputs();
   gpio_config(&config);
   releaseOutputs();
-  base_ = settings.baseRpm;
+  base_ = activeProfile().baseRpm;
 }
 
 void FanController::releaseOutputs() {
@@ -24,24 +24,26 @@ void FanController::releaseOutputs() {
 }
 
 int FanController::clampRpm(int rpm) const {
-  const int low = std::min<int>(settings.minRpm, settings.maxRpm);
-  const int high = std::max<int>(settings.minRpm, settings.maxRpm);
+  const CropProfile& profile = activeProfile();
+  const int low = std::min<int>(profile.minRpm, profile.maxRpm);
+  const int high = std::max<int>(profile.minRpm, profile.maxRpm);
   return std::clamp(rpm, low, high);
 }
 
 // Нагоре (pitch > 0) -> по-малко въздух, за да не се издухва зърно.
 // Надолу (pitch < 0) -> повече въздух, за да не се задръстят ситата.
 int FanController::correctionFor(float pitchDeg) const {
-  const float deadband = settings.angleDeadbandTenths / 10.0f;
+  const CropProfile& profile = activeProfile();
+  const float deadband = profile.angleDeadbandTenths / 10.0f;
   float correction = 0.0f;
 
   if (pitchDeg > deadband) {
-    correction = -(pitchDeg - deadband) * settings.gainUpRpmPerDeg;
+    correction = -(pitchDeg - deadband) * profile.gainUpRpmPerDeg;
   } else if (pitchDeg < -deadband) {
-    correction = (-pitchDeg - deadband) * settings.gainDownRpmPerDeg;
+    correction = (-pitchDeg - deadband) * profile.gainDownRpmPerDeg;
   }
 
-  const int limit = settings.maxCorrectionRpm;
+  const int limit = profile.maxCorrectionRpm;
   return std::clamp(static_cast<int>(std::lround(correction)), -limit, limit);
 }
 
@@ -70,6 +72,10 @@ void FanController::disableAuto() {
 
 void FanController::adjustBase(int deltaRpm) {
   base_ = clampRpm(base_ + deltaRpm);
+}
+
+void FanController::setBase(int rpm) {
+  base_ = clampRpm(rpm);
 }
 
 void FanController::requestManualPress(int direction) {
