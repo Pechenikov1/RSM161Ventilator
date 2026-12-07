@@ -1,0 +1,24 @@
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.log
+
+# РЎС‚Р°СЂР° PlatformIO РІРµСЂСЃРёСЏ (РѕСЃС‚Р°СЂСЏР»Р°)
+platformio_old/
+
+# KiCad
+hardware/vector-drafts/
+hardware/*-backups/
+hardware/jlcpcb/*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+hardware/*.net
+hardware/*-drc.json
+hardware/jlcpcb/rsm161_fan_jlc-manufacturing/gerbers/
+hardware/jlcpcb/rsm161_fan_jlc-manufacturing/design-rules-check.json
+
+# лично копие, не е част от проекта
+hardware/rsm161_fan.kicad_pcb123.*

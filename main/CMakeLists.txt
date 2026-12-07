@@ -1,0 +1,23 @@
+idf_component_register(
+    SRCS
+        "app_main.cpp"
+        "settings.cpp"
+        "can_rpm.cpp"
+        "imu_rvc.cpp"
+        "fan_control.cpp"
+        "input.cpp"
+        "menu.cpp"
+        "display.cpp"
+        "font.cpp"
+        "fonts.c"
+        "ui.cpp"
+    INCLUDE_DIRS "."
+    REQUIRES
+        driver
+        esp_driver_gpio
+        esp_driver_uart
+        esp_driver_pcnt
+        esp_lcd
+        esp_timer
+        nvs_flash
+)
