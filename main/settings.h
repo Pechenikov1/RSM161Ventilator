@@ -19,9 +19,9 @@ struct CropProfile {
   int32_t baseRpm;              // обороти на равно място (последна стойност за тази култура)
   int32_t minRpm;               // долна граница на целта
   int32_t maxRpm;               // горна граница на целта
-  int32_t gainUpRpmPerDeg;      // нагоре: с колко RPM се НАМАЛЯВА за 1 градус (отрицателно = увеличава)
-  int32_t gainDownRpmPerDeg;    // надолу: с колко RPM се УВЕЛИЧАВА за 1 градус (отрицателно = намалява)
-  int32_t angleDeadbandTenths;  // мъртва зона на тангажа, 0.1 градуса
+  int32_t gainUpRpmPerDeg;      // нагоре: с колко RPM се НАМАЛЯВА за 1 градус (0..100)
+  int32_t gainDownRpmPerDeg;    // надолу: с колко RPM се УВЕЛИЧАВА за 1 градус (0..100)
+  int32_t angleDeadbandTenths;  // мъртва зона: наклон в ±този диапазон се игнорира, 0.1 градуса
   int32_t gainSideRpmPerDeg;    // страничен наклон: с колко RPM се НАМАЛЯВА за 1 градус над прага
   int32_t sideDeadbandTenths;   // праг на страничния наклон, 0.1 градуса
   int32_t maxCorrectionRpm;     // максимална обща корекция спрямо базата

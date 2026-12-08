@@ -30,23 +30,28 @@ int FanController::clampRpm(int rpm) const {
   return std::clamp(rpm, low, high);
 }
 
-// Тангаж: нагоре (pitch > 0) -> по-малко въздух; надолу -> повече въздух.
+// Тангаж: нагоре (pitch > 0) -> по-малко въздух; надолу -> ВИНАГИ повече въздух
+// (ъгълът на ситата се увеличава). В мъртвата зона наклонът се игнорира.
 // Крен: при силен страничен наклон (в която и да е посока) -> по-малко въздух.
+// Усилванията са само положителни - посоката на корекцията е фиксирана.
 int FanController::correctionFor(float pitchDeg, float rollDeg) const {
   const CropProfile& profile = activeProfile();
-  const float pitchDeadband = profile.angleDeadbandTenths / 10.0f;
-  const float sideDeadband = profile.sideDeadbandTenths / 10.0f;
+  const float pitchDeadband = std::max(0, static_cast<int>(profile.angleDeadbandTenths)) / 10.0f;
+  const float sideDeadband = std::max(0, static_cast<int>(profile.sideDeadbandTenths)) / 10.0f;
+  const int gainUp = std::max(0, static_cast<int>(profile.gainUpRpmPerDeg));
+  const int gainDown = std::max(0, static_cast<int>(profile.gainDownRpmPerDeg));
+  const int gainSide = std::max(0, static_cast<int>(profile.gainSideRpmPerDeg));
   float correction = 0.0f;
 
   if (pitchDeg > pitchDeadband) {
-    correction -= (pitchDeg - pitchDeadband) * profile.gainUpRpmPerDeg;
+    correction -= (pitchDeg - pitchDeadband) * gainUp;
   } else if (pitchDeg < -pitchDeadband) {
-    correction += (-pitchDeg - pitchDeadband) * profile.gainDownRpmPerDeg;
+    correction += (-pitchDeg - pitchDeadband) * gainDown;
   }
 
   const float side = std::fabs(rollDeg);
   if (side > sideDeadband) {
-    correction -= (side - sideDeadband) * profile.gainSideRpmPerDeg;
+    correction -= (side - sideDeadband) * gainSide;
   }
 
   const int limit = profile.maxCorrectionRpm;
