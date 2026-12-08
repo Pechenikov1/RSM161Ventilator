@@ -32,11 +32,11 @@ int32_t* returnToBase() { return &settings.returnToBase; }
 
 const MenuItem MENU_ITEMS[] = {
     {"Култура", activeIndex, 0, PROFILE_COUNT - 1, 1, 0, "", PROFILE_NAMES, MenuAction::Saved},
-    {"Нагоре: намали", profileGainUp, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Надолу: увеличи", profileGainDown, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Мъртва зона наклон", profileDeadband, 0, 100, 5, 1, "гр", nullptr, MenuAction::Saved},
-    {"Странично: намали", profileGainSide, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Странично: праг", profileSideDeadband, 0, 150, 5, 1, "гр", nullptr, MenuAction::Saved},
+    {"Нагоре: намали", profileGainUp, 0, 100, 1, 0, "об/°", nullptr, MenuAction::Saved},
+    {"Надолу: увеличи", profileGainDown, 0, 100, 1, 0, "об/°", nullptr, MenuAction::Saved},
+    {"Мъртва зона наклон", profileDeadband, 0, 100, 5, 1, "°", nullptr, MenuAction::Saved},
+    {"Странично: намали", profileGainSide, 0, 100, 1, 0, "об/°", nullptr, MenuAction::Saved},
+    {"Странично: праг", profileSideDeadband, 0, 150, 5, 1, "°", nullptr, MenuAction::Saved},
     {"Макс. корекция", profileMaxCorrection, 0, 500, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Мин. обороти", profileMinRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Макс. обороти", profileMaxRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
@@ -132,7 +132,11 @@ void Menu::formatValue(int index, char* buffer, size_t length) const {
     const int32_t choice = std::clamp<int32_t>(value, item.minValue, item.maxValue);
     snprintf(buffer, length, "%s", item.choices[choice]);
   } else if (item.decimals == 1) {
-    snprintf(buffer, length, "+/-%.1f %s", value / 10.0, item.unit);
+    if (item.unit[0] == '\xC2' && item.unit[1] == '\xB0') {       // градуси: "±1.0°"
+      snprintf(buffer, length, "±%.1f%s", value / 10.0, item.unit);
+    } else {
+      snprintf(buffer, length, "%.1f %s", value / 10.0, item.unit);
+    }
   } else {
     snprintf(buffer, length, "%ld %s", static_cast<long>(value), item.unit);
   }

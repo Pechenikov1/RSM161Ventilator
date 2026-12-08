@@ -202,7 +202,8 @@ int Font::drawGlyph(Display::Canvas& canvas, int x, int baseline, uint16_t encod
 int Font::textWidth(const char* utf8) const {
   int width = 0;
   while (*utf8 != '\0') {
-    width += glyphAdvance(nextCodepoint(utf8));
+    const uint16_t codepoint = nextCodepoint(utf8);
+    width += isDrawnSymbol(codepoint) ? drawSymbol(nullptr, 0, 0, codepoint, 0) : glyphAdvance(codepoint);
   }
   return width;
 }
@@ -210,9 +211,45 @@ int Font::textWidth(const char* utf8) const {
 int Font::drawText(Display::Canvas& canvas, int x, int baseline, const char* utf8, uint16_t color) const {
   int cursor = x;
   while (*utf8 != '\0') {
-    cursor += drawGlyph(canvas, cursor, baseline, nextCodepoint(utf8), color);
+    const uint16_t codepoint = nextCodepoint(utf8);
+    cursor += isDrawnSymbol(codepoint) ? drawSymbol(&canvas, cursor, baseline, codepoint, color)
+                                       : drawGlyph(canvas, cursor, baseline, codepoint, color);
   }
   return cursor;
+}
+
+bool Font::isDrawnSymbol(uint16_t encoding) {
+  return encoding == 0x00B1 || encoding == 0x00B0;  // ± и °
+}
+
+// Рисува "±" или "°" в размера на цифрите на шрифта. Връща ширината на знака.
+int Font::drawSymbol(Display::Canvas* canvas, int x, int baseline, uint16_t encoding, uint16_t color) const {
+  const int height = ascent_ > 0 ? ascent_ : 10;          // височина на главна буква
+  const int stroke = height >= 30 ? 3 : (height >= 18 ? 2 : 1);
+
+  if (encoding == 0x00B0) {                               // ° - пръстен горе
+    const int radius = height >= 30 ? 6 : (height >= 18 ? 4 : 3);
+    const int advance = 2 * radius + 3 * stroke;
+    if (canvas != nullptr) {
+      canvas->ring(x + stroke + radius, baseline - height + radius, radius, radius - stroke, color);
+    }
+    return advance;
+  }
+
+  // ± - широк колкото цифра
+  const int advance = glyphAdvance('0') > 0 ? glyphAdvance('0') : height * 6 / 10;
+  if (canvas != nullptr) {
+    const int width = advance * 7 / 10;
+    const int left = x + (advance - width) / 2;
+    const int top = baseline - height * 9 / 10;
+    const int minusY = baseline - stroke;                 // долната черта
+    const int plusBottom = minusY - stroke * 2;
+    const int plusCenter = (top + plusBottom) / 2;
+    canvas->fillRect(left, plusCenter - stroke / 2, width, stroke, color);                 // хоризонтала на +
+    canvas->fillRect(left + (width - stroke) / 2, top, stroke, plusBottom - top, color);    // вертикала на +
+    canvas->fillRect(left, minusY - stroke / 2, width, stroke, color);                     // -
+  }
+  return advance;
 }
 
 const Font fontSmall(u8g2_font_10x20_t_cyrillic);

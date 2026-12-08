@@ -18,6 +18,9 @@ class Font {
   const uint8_t* findGlyph(uint16_t encoding) const;
   int glyphAdvance(uint16_t encoding) const;
   int drawGlyph(Display::Canvas& canvas, int x, int baseline, uint16_t encoding, uint16_t color) const;
+  // "±" и "°" ги няма във вградените шрифтове - рисуват се като графика
+  static bool isDrawnSymbol(uint16_t encoding);
+  int drawSymbol(Display::Canvas* canvas, int x, int baseline, uint16_t encoding, uint16_t color) const;
 
   const uint8_t* data_;
   uint8_t bitsPer0_;
