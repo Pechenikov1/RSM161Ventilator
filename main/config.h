@@ -22,6 +22,13 @@ constexpr int PIN_LCD_DC = 27;    // DC/RS, извод 5
 constexpr int PIN_LCD_RST = 26;   // RESET, извод 4
 constexpr int PIN_LCD_LED = 25;   // LED (подсветка, PWM), извод 8
 
+// Тъч XPT2046 (само при MSP3520 с тъч; в този проект не се ползва).
+// T_CLK (извод 10) и T_DIN (извод 12) са на общата шина SCK/MOSI;
+// при обмен с тъча честотата на SPI трябва да е <= 2 MHz.
+constexpr int PIN_TOUCH_CS = 22;   // T_CS, извод 11
+constexpr int PIN_TOUCH_DO = 23;   // T_DO (MISO на тъча), извод 13
+constexpr int PIN_TOUCH_IRQ = 4;   // T_IRQ, извод 14 (активно ниско при докосване)
+
 // ======================= BNO085 в режим UART-RVC =======================
 // P0 (PS0) -> 3.3V, P1 (PS1) -> GND. Изводът SDA на BNO085 става TX в този режим.
 constexpr int PIN_IMU_RX = 21;
