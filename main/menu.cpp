@@ -29,6 +29,7 @@ int32_t* filterTenths() { return &settings.filterTenthsS; }
 int32_t* forwardAxis() { return &settings.forwardAxis; }
 int32_t* pulsesPerRev() { return &settings.pulsesPerRev; }
 int32_t* returnToBase() { return &settings.returnToBase; }
+int32_t* brightness() { return &settings.brightnessPct; }
 
 const MenuItem MENU_ITEMS[] = {
     {"Култура", activeIndex, 0, PROFILE_COUNT - 1, 1, 0, "", PROFILE_NAMES, MenuAction::Saved},
@@ -42,6 +43,7 @@ const MenuItem MENU_ITEMS[] = {
     {"Макс. обороти", profileMaxRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Култура: начални", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::ProfileReset},
     {"Връщане на базата", returnToBase, 0, 1, 1, 0, "", YES_NO, MenuAction::Saved},
+    {"Яркост на дисплея", brightness, 10, 100, 10, 0, "%", nullptr, MenuAction::Saved},
     {"Толеранс", tolerance, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
     {"Стъпка на базата", baseStep, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
     {"Натискане", pressMs, 50, 1000, 10, 0, "ms", nullptr, MenuAction::Saved},

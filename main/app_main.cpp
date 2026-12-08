@@ -19,6 +19,7 @@
 
 #include "can_rpm.h"
 #include "config.h"
+#include "display.h"
 #include "fan_control.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -53,6 +54,7 @@ bool fullRedraw = true;
 float calibrationFirstPitch = 0.0f;
 float calibrationFirstRoll = 0.0f;
 int lastProfile = 0;
+int lastBrightness = -1;
 char resultText[24] = "";
 
 void requestBaseSave(uint32_t now) {
@@ -250,6 +252,12 @@ void loopOnce() {
 
   // Автоматиката работи и докато менюто е отворено
   fan.update(now, imu.pitchDeg(), imu.rollDeg(), imuValid, canRpm.rpm(), rpmValid);
+
+  // Яркостта се прилага веднага, докато се върти енкодерът в менюто
+  if (settings.brightnessPct != lastBrightness) {
+    lastBrightness = settings.brightnessPct;
+    Display::setBrightness(lastBrightness);
+  }
 
   if (baseSavePending && now - baseSaveRequestedMs >= BASE_SAVE_DELAY_MS) {
     activeProfile().baseRpm = fan.baseRpm();

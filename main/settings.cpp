@@ -7,7 +7,7 @@
 #include "nvs_flash.h"
 
 namespace {
-constexpr int32_t SETTINGS_VERSION = 4;
+constexpr int32_t SETTINGS_VERSION = 5;
 constexpr const char* NVS_NAMESPACE = "fanctl";
 constexpr const char* NVS_KEY = "cfg";
 constexpr const char* TAG = "settings";
@@ -61,6 +61,7 @@ void settingsDefaults(Settings& target) {
   target.rollZeroHundredths = 0;
   target.pulsesPerRev = 1;
   target.returnToBase = 1;
+  target.brightnessPct = 100;
 }
 
 void settingsLoad() {
@@ -89,6 +90,7 @@ void settingsLoad() {
   }
   activeProfile();  // проверява индекса
   settings.pulsesPerRev = std::clamp<int32_t>(settings.pulsesPerRev, 1, 100);
+  settings.brightnessPct = std::clamp<int32_t>(settings.brightnessPct, 10, 100);
 }
 
 void settingsSave() {

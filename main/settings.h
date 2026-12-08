@@ -42,6 +42,7 @@ struct Settings {
   int32_t rollZeroHundredths;   // нула на крена, 0.01 градуса
   int32_t pulsesPerRev;         // импулси на оборот от индуктивния датчик
   int32_t returnToBase;         // 1 = при изключване на АВТОМАТИК върни на базовите обороти
+  int32_t brightnessPct;        // подсветка на дисплея, %
 };
 
 extern Settings settings;

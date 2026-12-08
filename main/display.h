@@ -51,6 +51,7 @@ class Canvas {
 using Painter = std::function<void(Canvas&)>;
 
 bool begin();
+void setBrightness(int percent);   // подсветка 5..100 %
 void render(int x, int y, int width, int height, uint16_t background, const Painter& painter);
 void fillRect(int x, int y, int width, int height, uint16_t color);
 void fillScreen(uint16_t color);

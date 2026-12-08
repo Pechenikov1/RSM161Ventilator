@@ -8,22 +8,19 @@ inline uint32_t nowMs() {
   return static_cast<uint32_t>(esp_timer_get_time() / 1000);
 }
 
-// ======================= Дисплей 3.5" UNO shield (8-бит паралелно) =======================
-enum class DisplayController { ILI9486, ST7796 };
-
-constexpr DisplayController DISPLAY_CONTROLLER = DisplayController::ILI9486;
+// ======================= Дисплей 3.5" MSP3521 (ILI9488, SPI, 480x320) =======================
 constexpr bool DISPLAY_FLIP_180 = false;          // обърни картината на 180 градуса
 constexpr bool DISPLAY_BGR = true;                // false ако червено и синьо са разменени
 constexpr bool DISPLAY_INVERT = false;            // true ако цветовете са инвертирани
-constexpr bool DISPLAY_SWAP_COLOR_BYTES = false;  // true ако цветовете са "на шум"
-constexpr uint32_t DISPLAY_PCLK_HZ = 8 * 1000 * 1000;
+constexpr uint32_t DISPLAY_SPI_HZ = 26 * 1000 * 1000;  // ILI9488 обикновено работи и на 40 MHz
 
-// Съответства на платката hardware/rsm161_fan (IO2 и IO12 не се ползват за дисплея - strap пинове)
-constexpr int PIN_LCD_DC = 15;   // LCD_RS
-constexpr int PIN_LCD_WR = 4;    // LCD_WR
-constexpr int PIN_LCD_CS = 5;    // LCD_CS
-constexpr int PIN_LCD_RST = 22;  // LCD_RST   (LCD_RD -> 3.3V на платката)
-constexpr int PIN_LCD_DATA[8] = {23, 13, 26, 25, 17, 16, 27, 14};  // LCD_D0..LCD_D7
+// SPI2 (HSPI) - родните изводи 13/14/15 позволяват висока честота
+constexpr int PIN_LCD_MOSI = 13;  // SDI(MOSI), извод 6 на дисплея
+constexpr int PIN_LCD_SCK = 14;   // SCK, извод 7
+constexpr int PIN_LCD_CS = 15;    // CS, извод 3
+constexpr int PIN_LCD_DC = 27;    // DC/RS, извод 5
+constexpr int PIN_LCD_RST = 26;   // RESET, извод 4
+constexpr int PIN_LCD_LED = 25;   // LED (подсветка, PWM), извод 8
 
 // ======================= BNO085 в режим UART-RVC =======================
 // P0 (PS0) -> 3.3V, P1 (PS1) -> GND. Изводът SDA на BNO085 става TX в този режим.
