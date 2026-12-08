@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T19:07:16",
+    "date": "2026-12-08T19:51:13",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -40,18 +40,18 @@
                 {
                     "description": "Сегмент на Edge.Cuts",
                     "pos": {
-                        "x": 100.0,
-                        "y": 100.0
+                        "x": 198.0,
+                        "y": 156.34
                     },
-                    "uuid": "a45655a9-3b41-4b9b-88ac-a84cc75247a5"
+                    "uuid": "13678167-6a77-406b-8850-8f8443835e60"
                 },
                 {
-                    "description": "Обозначение поле на H2",
+                    "description": "Полигон на J2 на B.Silkscreen",
                     "pos": {
-                        "x": 206.0,
-                        "y": 99.85
+                        "x": 147.3,
+                        "y": 155.72
                     },
-                    "uuid": "de23691e-b1c1-4eaa-aff5-003b3beb8715"
+                    "uuid": "290587f9-69dd-41c2-9856-64538bbef873"
                 }
             ],
             "severity": "warning",
@@ -63,18 +63,41 @@
                 {
                     "description": "Сегмент на Edge.Cuts",
                     "pos": {
-                        "x": 100.0,
-                        "y": 100.0
+                        "x": 198.0,
+                        "y": 156.34
                     },
-                    "uuid": "a45655a9-3b41-4b9b-88ac-a84cc75247a5"
+                    "uuid": "13678167-6a77-406b-8850-8f8443835e60"
                 },
                 {
-                    "description": "Обозначение поле на H1",
+                    "description": "Полигон на J8 на B.Silkscreen",
                     "pos": {
-                        "x": 104.0,
-                        "y": 99.85
+                        "x": 163.0,
+                        "y": 155.72
                     },
-                    "uuid": "cbb67770-393c-4c93-a4c8-76b2226c0392"
+                    "uuid": "fa27b9b5-91ab-4ee8-81e9-f3ba0660df42"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 198.0,
+                        "y": 156.34
+                    },
+                    "uuid": "13678167-6a77-406b-8850-8f8443835e60"
+                },
+                {
+                    "description": "Полигон на J1 на B.Silkscreen",
+                    "pos": {
+                        "x": 128.3,
+                        "y": 155.72
+                    },
+                    "uuid": "a8d5ae61-4145-43ed-8f01-871d73fe56c5"
                 }
             ],
             "severity": "warning",
@@ -84,18 +107,110 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Сегмент на D2 на B.Silkscreen",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 185.49,
-                        "y": 117.15
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "4ac7d2db-8044-4f4a-969d-d43c3c8fe51d"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                },
+                {
+                    "description": "Сегмент на C1 на B.Silkscreen",
+                    "pos": {
+                        "x": 111.71,
+                        "y": 115.96
+                    },
+                    "uuid": "f189e9a6-04fc-4639-b939-941cad153a77"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на U3",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 112.56
+                    },
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                },
+                {
+                    "description": "Сегмент на C1 на B.Silkscreen",
+                    "pos": {
+                        "x": 111.75,
+                        "y": 115.96
+                    },
+                    "uuid": "afe0d1bd-9f84-452e-809b-f738a9051229"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на U3",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 112.56
+                    },
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                },
+                {
+                    "description": "Сегмент на C1 на B.Silkscreen",
+                    "pos": {
+                        "x": 111.79,
+                        "y": 115.96
+                    },
+                    "uuid": "f7ed4b0e-d2f2-41d3-8a06-bcb32e97ff36"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на U3",
+                    "pos": {
+                        "x": 112.54,
+                        "y": 112.56
+                    },
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                },
+                {
+                    "description": "Сегмент на C1 на B.Silkscreen",
+                    "pos": {
+                        "x": 111.83,
+                        "y": 115.96
+                    },
+                    "uuid": "e58e2a86-b9bd-4ede-a968-21ef1aacb2db"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на C1 на B.Silkscreen",
+                    "pos": {
+                        "x": 111.87,
+                        "y": 115.96
+                    },
+                    "uuid": "36220a2b-f9df-405c-8373-5314b490df31"
                 },
                 {
                     "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 188.46,
-                        "y": 116.94
+                        "x": 112.54,
+                        "y": 112.56
                     },
                     "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
@@ -107,20 +222,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Обозначение поле на D2",
+                    "description": "Кръг на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 190.0,
-                        "y": 118.0
+                        "x": 110.75,
+                        "y": 117.0
                     },
-                    "uuid": "0b69e148-b568-4cf0-8273-acab1659af8f"
+                    "uuid": "ae5f679d-bfcf-423b-b7af-5395b984baf6"
                 },
                 {
-                    "description": "Сегмент на U3 на B.Silkscreen",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 194.27,
-                        "y": 117.94
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "b2b135d7-78b7-4e2a-8d66-68f5c0541dd3"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
             ],
             "severity": "warning",
@@ -130,20 +245,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Сегмент на J1 на B.Silkscreen",
+                    "description": "Сегмент на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 198.68,
-                        "y": 109.34
+                        "x": 111.91,
+                        "y": 115.96
                     },
-                    "uuid": "11d1d70d-b334-45b6-b2af-f6bd2bdbeb3b"
+                    "uuid": "35c484d1-d3b2-4491-b77b-179de1c78175"
                 },
                 {
-                    "description": "Обозначение поле на C3",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 198.85,
-                        "y": 128.5
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "17e94dad-dfa4-4cf8-808b-e6f889cda3a6"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
             ],
             "severity": "warning",
@@ -153,20 +268,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Сегмент на J1 на B.Silkscreen",
+                    "description": "Сегмент на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 198.68,
-                        "y": 109.34
+                        "x": 111.95,
+                        "y": 115.96
                     },
-                    "uuid": "11d1d70d-b334-45b6-b2af-f6bd2bdbeb3b"
+                    "uuid": "abc9c8b4-7aa7-435e-b65e-43cc7b1dc315"
                 },
                 {
-                    "description": "Обозначение поле на C2",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 198.85,
-                        "y": 121.0
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "91b56023-7823-4525-b187-0ff69a33bc89"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
             ],
             "severity": "warning",
@@ -176,20 +291,20 @@
             "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Обозначение поле на R2",
+                    "description": "Сегмент на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 182.0,
-                        "y": 156.33
+                        "x": 111.99,
+                        "y": 115.96
                     },
-                    "uuid": "0e4890ad-943d-4ba4-9e8b-8ba1a0521ba9"
+                    "uuid": "3975c06d-d7fd-4484-952a-d33e8ec4af33"
                 },
                 {
-                    "description": "Обозначение поле на R4",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 182.0,
-                        "y": 156.17
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "3854e94d-6d3f-4899-b75f-ac5edf4b5da7"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
             ],
             "severity": "warning",
@@ -197,187 +312,49 @@
         },
         {
             "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Сегмент на D4 на B.Silkscreen",
-                    "pos": {
-                        "x": 187.64,
-                        "y": 175.0
-                    },
-                    "uuid": "3ce24d55-2546-4955-b001-414b4d7993c6"
-                },
-                {
-                    "description": "Обозначение поле на D3",
-                    "pos": {
-                        "x": 190.0,
-                        "y": 174.5
-                    },
-                    "uuid": "680b0ded-88c9-4caa-b854-025a3fd3fd58"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Сегмент на U4 на B.Silkscreen",
-                    "pos": {
-                        "x": 190.16,
-                        "y": 142.33
-                    },
-                    "uuid": "0c594b4b-a0e1-4d32-ab4e-ebaf66e5d4fb"
-                },
-                {
-                    "description": "Обозначение поле на C1",
-                    "pos": {
-                        "x": 190.75,
-                        "y": 137.25
-                    },
-                    "uuid": "7d01d443-5bb9-40f1-9aee-758906a2ec34"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Обозначение поле на C1",
-                    "pos": {
-                        "x": 190.75,
-                        "y": 137.25
-                    },
-                    "uuid": "7d01d443-5bb9-40f1-9aee-758906a2ec34"
-                },
-                {
-                    "description": "Сегмент на U4 на B.Silkscreen",
-                    "pos": {
-                        "x": 190.16,
-                        "y": 137.13
-                    },
-                    "uuid": "a3082a64-38fa-4678-b569-08e323c371f8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Обозначение поле на D5",
-                    "pos": {
-                        "x": 190.0,
-                        "y": 181.5
-                    },
-                    "uuid": "025c285c-ad6a-49ac-984d-cfc72aa962dd"
-                },
-                {
-                    "description": "Сегмент на D6 на B.Silkscreen",
-                    "pos": {
-                        "x": 187.64,
-                        "y": 182.0
-                    },
-                    "uuid": "e7d0aecb-6b9f-4879-93e3-3b67d52ee016"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clearance",
-            "items": [
-                {
-                    "description": "Обозначение поле на D4",
-                    "pos": {
-                        "x": 190.0,
-                        "y": 178.0
-                    },
-                    "uuid": "0692b526-a472-4b1a-8996-e226c98516ea"
-                },
-                {
-                    "description": "Сегмент на D5 на B.Silkscreen",
-                    "pos": {
-                        "x": 187.64,
-                        "y": 178.5
-                    },
-                    "uuid": "77683e67-6d10-4b45-b882-f77e4c4e9244"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
                     "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 188.46,
-                        "y": 116.94
+                        "x": 112.54,
+                        "y": 112.56
                     },
                     "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 },
                 {
-                    "description": "Конт. площадка 1 [/VIN_P] на D2 на B.Cu",
+                    "description": "Сегмент на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 187.5,
-                        "y": 115.5
+                        "x": 112.07,
+                        "y": 115.96
                     },
-                    "uuid": "f5676a2f-824d-4b40-bdf3-ebec6791d549"
+                    "uuid": "e205ba80-9592-4dac-941e-b1dfa567da58"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         },
         {
-            "description": "Silkscreen clipped by solder mask",
+            "description": "Silkscreen clearance",
             "items": [
                 {
-                    "description": "Обозначение поле на J1",
+                    "description": "Сегмент на C1 на B.Silkscreen",
                     "pos": {
-                        "x": 197.68,
-                        "y": 119.62
+                        "x": 112.03,
+                        "y": 115.96
                     },
-                    "uuid": "00cfc54c-2ac2-4081-beaf-6977ec760338"
+                    "uuid": "58b3c216-ffc6-45cd-a882-3563df7acba9"
                 },
                 {
-                    "description": "Конт. площадка 2 [GND] на C2 на B.Cu",
+                    "description": "Обозначение поле на U3",
                     "pos": {
-                        "x": 197.0,
-                        "y": 119.4375
+                        "x": 112.54,
+                        "y": 112.56
                     },
-                    "uuid": "5a50af7d-4eb1-4ad6-be25-e64eedba46f7"
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
                 }
             ],
             "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Обозначение поле на J8",
-                    "pos": {
-                        "x": 197.68,
-                        "y": 172.54
-                    },
-                    "uuid": "c35b328e-551b-4d2f-a8be-e8a62e782187"
-                },
-                {
-                    "description": "Конт. площадка 2 [/RPM_IN+] на R10 на B.Cu",
-                    "pos": {
-                        "x": 197.05,
-                        "y": 174.0
-                    },
-                    "uuid": "3f5ff3fd-eb53-46bf-9e84-7c71892993fc"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
+            "type": "silk_overlap"
         }
     ]
 }
