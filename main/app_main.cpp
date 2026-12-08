@@ -1,10 +1,12 @@
-// Автоматично управление на вентилатора на комбайна според надлъжния наклон.
+// Автоматично управление на вентилатора на комбайна според наклона.
 //
-//   Нагоре  -> по-малко обороти (да не се издухва зърно)
-//   Надолу  -> повече обороти   (да не се задръстят ситата)
+//   Нагоре          -> по-малко обороти (да не се издухва зърно)
+//   Надолу          -> повече обороти   (да не се задръстят ситата)
+//   Силен крен      -> по-малко обороти (материалът се събира на едната страна)
 //
-// Оборотите се четат от CAN (0x18FFB5F6), а се променят чрез натискане на
-// бутоните +/- на клавиатурата на комбайна през PhotoMOS оптрони.
+// Зададените обороти се четат от CAN (0x18FFB5F6) и се променят чрез натискане на
+// бутоните +/- на клавиатурата на комбайна през PhotoMOS оптрони. Реалните обороти
+// се следят паралелно от индуктивния датчик на вентилатора.
 //
 // Управление:
 //   енкодер, кратко натискане  - АВТОМАТИК вкл./изкл.
@@ -23,6 +25,7 @@
 #include "imu_rvc.h"
 #include "input.h"
 #include "menu.h"
+#include "rpm_sensor.h"
 #include "settings.h"
 #include "ui.h"
 
@@ -34,6 +37,7 @@ constexpr uint32_t LOG_PERIOD_MS = 1000;
 
 CanRpm canRpm;
 ImuRvc imu;
+RpmSensor rpmSensor;
 FanController fan;
 Menu menu;
 
@@ -46,21 +50,26 @@ uint32_t lastLogMs = 0;
 uint32_t baseSaveRequestedMs = 0;
 bool baseSavePending = false;
 bool fullRedraw = true;
-float calibrationFirstDeg = 0.0f;
+float calibrationFirstPitch = 0.0f;
+float calibrationFirstRoll = 0.0f;
 int lastProfile = 0;
+char resultText[24] = "";
 
 void requestBaseSave(uint32_t now) {
   baseSavePending = true;
   baseSaveRequestedMs = now;
 }
 
-void toggleAuto(uint32_t now, bool rpmValid, bool pitchValid) {
+// При включване: текущите зададени обороти (CAN), преизчислени към равно място,
+// стават база на културата и се записват във флаша.
+void toggleAuto(bool rpmValid, bool imuValid) {
   if (fan.isAuto()) {
-    fan.disableAuto();
+    fan.disableAuto(settings.returnToBase != 0, rpmValid);
     return;
   }
-  if (fan.enableAuto(imu.pitchDeg(), pitchValid, canRpm.rpm(), rpmValid)) {
-    requestBaseSave(now);
+  if (fan.enableAuto(imu.pitchDeg(), imu.rollDeg(), imuValid, canRpm.rpm(), rpmValid)) {
+    activeProfile().baseRpm = fan.baseRpm();
+    settingsSave();
   }
 }
 
@@ -73,7 +82,13 @@ void changeBaseOrPress(int direction, uint32_t now) {
   }
 }
 
-void handleMenuAction(MenuAction action, bool pitchValid) {
+void storeZero(float pitchDeg, float rollDeg) {
+  settings.pitchZeroHundredths = std::lround(pitchDeg * 100.0f);
+  settings.rollZeroHundredths = std::lround(rollDeg * 100.0f);
+  settingsSave();
+}
+
+void handleMenuAction(MenuAction action, bool imuValid, bool rpmValid) {
   switch (action) {
     case MenuAction::Saved:
       settingsSave();
@@ -81,13 +96,13 @@ void handleMenuAction(MenuAction action, bool pitchValid) {
 
     case MenuAction::AxisChanged:
       settings.pitchZeroHundredths = 0;
+      settings.rollZeroHundredths = 0;
       settingsSave();
       break;
 
     case MenuAction::ZeroLevel:
-      if (pitchValid) {
-        settings.pitchZeroHundredths = std::lround(imu.rawFilteredDeg() * 100.0f);
-        settingsSave();
+      if (imuValid) {
+        storeZero(imu.rawPitchDeg(), imu.rawRollDeg());
         menu.showResult("OK");
       } else {
         menu.showResult("няма IMU");
@@ -95,8 +110,9 @@ void handleMenuAction(MenuAction action, bool pitchValid) {
       break;
 
     case MenuAction::CalibrateFirst:
-      if (pitchValid) {
-        calibrationFirstDeg = imu.rawFilteredDeg();
+      if (imuValid) {
+        calibrationFirstPitch = imu.rawPitchDeg();
+        calibrationFirstRoll = imu.rawRollDeg();
       } else {
         menu.resetStages();
         menu.showResult("няма IMU");
@@ -104,13 +120,29 @@ void handleMenuAction(MenuAction action, bool pitchValid) {
       break;
 
     case MenuAction::CalibrateSecond:
-      if (pitchValid) {
-        const float zeroDeg = (calibrationFirstDeg + imu.rawFilteredDeg()) / 2.0f;
-        settings.pitchZeroHundredths = std::lround(zeroDeg * 100.0f);
-        settingsSave();
+      if (imuValid) {
+        storeZero((calibrationFirstPitch + imu.rawPitchDeg()) / 2.0f,
+                  (calibrationFirstRoll + imu.rawRollDeg()) / 2.0f);
         menu.showResult("OK");
       } else {
         menu.showResult("няма IMU");
+      }
+      break;
+
+    case MenuAction::CalibratePulses:
+      // Вентилаторът трябва да работи стабилно: импулси/оборот = f * 60 / зададени обороти
+      if (rpmValid && canRpm.rpm() >= FAN_STOPPED_RPM && rpmSensor.frequencyHz() > 0.5f) {
+        const int pulses = static_cast<int>(std::lround(rpmSensor.frequencyHz() * 60.0f / canRpm.rpm()));
+        if (pulses >= 1 && pulses <= 100) {
+          settings.pulsesPerRev = pulses;
+          settingsSave();
+          snprintf(resultText, sizeof(resultText), "OK: %d", pulses);
+          menu.showResult(resultText);
+        } else {
+          menu.showResult("извън 1..100");
+        }
+      } else {
+        menu.showResult("няма сигнал");
       }
       break;
 
@@ -139,16 +171,16 @@ void handleMenuAction(MenuAction action, bool pitchValid) {
   }
 }
 
-const char* directionText(float pitchDeg, bool pitchValid) {
-  if (!pitchValid) {
+const char* directionText(float pitchDeg, bool imuValid) {
+  if (!imuValid) {
     return "няма сензор";
   }
   const float deadband = activeProfile().angleDeadbandTenths / 10.0f;
   if (pitchDeg > deadband) {
-    return "нагоре - по-слабо";
+    return "нагоре";
   }
   if (pitchDeg < -deadband) {
-    return "надолу - по-силно";
+    return "надолу";
   }
   return "равно";
 }
@@ -172,7 +204,9 @@ void loopOnce() {
   imu.update(now,
              settings.filterTenthsS / 10.0f,
              settings.pitchZeroHundredths / 100.0f,
+             settings.rollZeroHundredths / 100.0f,
              settings.forwardAxis);
+  rpmSensor.update(now, settings.pulsesPerRev);
 
   encoderButton.update(now);
   plusButton.update(now);
@@ -190,17 +224,17 @@ void loopOnce() {
   encoderButton.pressed();
 
   const bool rpmValid = canRpm.isValid(now);
-  const bool pitchValid = imu.isValid(now);
+  const bool imuValid = imu.isValid(now);
 
   if (menu.isOpen()) {
-    handleMenuAction(menu.handle(encoderDelta, encoderClick, encoderHold), pitchValid);
+    handleMenuAction(menu.handle(encoderDelta, encoderClick, encoderHold), imuValid, rpmValid);
     followProfileChange();
   } else {
     if (encoderHold) {
       menu.open();
       fullRedraw = true;
     } else if (encoderClick) {
-      toggleAuto(now, rpmValid, pitchValid);
+      toggleAuto(rpmValid, imuValid);
     }
     if (encoderDelta != 0 && fan.isAuto()) {
       fan.adjustBase(encoderDelta * settings.baseStepRpm);
@@ -215,7 +249,7 @@ void loopOnce() {
   }
 
   // Автоматиката работи и докато менюто е отворено
-  fan.update(now, imu.pitchDeg(), pitchValid, canRpm.rpm(), rpmValid);
+  fan.update(now, imu.pitchDeg(), imu.rollDeg(), imuValid, canRpm.rpm(), rpmValid);
 
   if (baseSavePending && now - baseSaveRequestedMs >= BASE_SAVE_DELAY_MS) {
     activeProfile().baseRpm = fan.baseRpm();
@@ -230,15 +264,22 @@ void loopOnce() {
     } else {
       MainScreenData data;
       data.autoMode = fan.isAuto();
+      data.returning = fan.isReturning();
       data.fault = fan.hasFault();
       data.canOk = rpmValid;
-      data.imuOk = pitchValid;
-      data.rpm = canRpm.rpm();
+      data.imuOk = imuValid;
+      data.actualOk = rpmSensor.seenSignal();
+      data.setRpm = canRpm.rpm();
+      data.actualRpm = rpmSensor.rpm();
       data.targetRpm = fan.targetRpm();
       data.baseRpm = fan.baseRpm();
       data.correctionRpm = fan.correctionRpm();
       data.pitchDeg = imu.pitchDeg();
-      data.directionText = directionText(imu.pitchDeg(), pitchValid);
+      data.rollDeg = imu.rollDeg();
+      data.sideStrong = imuValid &&
+                        std::fabs(imu.rollDeg()) > activeProfile().sideDeadbandTenths / 10.0f &&
+                        activeProfile().gainSideRpmPerDeg > 0;
+      data.directionText = directionText(imu.pitchDeg(), imuValid);
       data.statusText = fan.statusText();
       data.profileName = activeProfileName();
       Ui::showMain(data, fullRedraw);
@@ -248,12 +289,11 @@ void loopOnce() {
 
   if (now - lastLogMs >= LOG_PERIOD_MS) {
     lastLogMs = now;
-    printf("rpm=%d (%s, %lu fr) pitch=%.2f (%s, %lu fr, %lu err) target=%d base=%d corr=%d auto=%d | %s\n",
-           canRpm.rpm(), rpmValid ? "ok" : "--", static_cast<unsigned long>(canRpm.frameCount()),
-           static_cast<double>(imu.pitchDeg()), pitchValid ? "ok" : "--",
-           static_cast<unsigned long>(imu.frameCount()), static_cast<unsigned long>(imu.errorCount()),
-           fan.targetRpm(), fan.baseRpm(), fan.correctionRpm(),
-           fan.isAuto() ? 1 : 0, fan.statusText());
+    printf("set=%d (%s) actual=%d (%.1f Hz) pitch=%.2f roll=%.2f (%s, %lu err) target=%d base=%d corr=%d auto=%d | %s\n",
+           canRpm.rpm(), rpmValid ? "ok" : "--", rpmSensor.rpm(), static_cast<double>(rpmSensor.frequencyHz()),
+           static_cast<double>(imu.pitchDeg()), static_cast<double>(imu.rollDeg()), imuValid ? "ok" : "--",
+           static_cast<unsigned long>(imu.errorCount()),
+           fan.targetRpm(), fan.baseRpm(), fan.correctionRpm(), fan.isAuto() ? 1 : 0, fan.statusText());
   }
 }
 
@@ -276,10 +316,12 @@ extern "C" void app_main() {
 
   const bool canStarted = canRpm.begin();
   const bool imuStarted = imu.begin();
-  printf("Display: %s, CAN: %s, BNO085 UART: %s\n",
+  const bool sensorStarted = rpmSensor.begin(PIN_RPM_SENSOR);
+  printf("Display: %s, CAN: %s, BNO085 UART: %s, RPM sensor: %s\n",
          displayStarted ? "OK" : "ГРЕШКА",
          canStarted ? "OK" : "ГРЕШКА",
-         imuStarted ? "OK" : "ГРЕШКА");
+         imuStarted ? "OK" : "ГРЕШКА",
+         sensorStarted ? "OK" : "ГРЕШКА");
 
   fullRedraw = true;
   for (;;) {

@@ -30,44 +30,53 @@ int FanController::clampRpm(int rpm) const {
   return std::clamp(rpm, low, high);
 }
 
-// Нагоре (pitch > 0) -> по-малко въздух, за да не се издухва зърно.
-// Надолу (pitch < 0) -> повече въздух, за да не се задръстят ситата.
-int FanController::correctionFor(float pitchDeg) const {
+// Тангаж: нагоре (pitch > 0) -> по-малко въздух; надолу -> повече въздух.
+// Крен: при силен страничен наклон (в която и да е посока) -> по-малко въздух.
+int FanController::correctionFor(float pitchDeg, float rollDeg) const {
   const CropProfile& profile = activeProfile();
-  const float deadband = profile.angleDeadbandTenths / 10.0f;
+  const float pitchDeadband = profile.angleDeadbandTenths / 10.0f;
+  const float sideDeadband = profile.sideDeadbandTenths / 10.0f;
   float correction = 0.0f;
 
-  if (pitchDeg > deadband) {
-    correction = -(pitchDeg - deadband) * profile.gainUpRpmPerDeg;
-  } else if (pitchDeg < -deadband) {
-    correction = (-pitchDeg - deadband) * profile.gainDownRpmPerDeg;
+  if (pitchDeg > pitchDeadband) {
+    correction -= (pitchDeg - pitchDeadband) * profile.gainUpRpmPerDeg;
+  } else if (pitchDeg < -pitchDeadband) {
+    correction += (-pitchDeg - pitchDeadband) * profile.gainDownRpmPerDeg;
+  }
+
+  const float side = std::fabs(rollDeg);
+  if (side > sideDeadband) {
+    correction -= (side - sideDeadband) * profile.gainSideRpmPerDeg;
   }
 
   const int limit = profile.maxCorrectionRpm;
   return std::clamp(static_cast<int>(std::lround(correction)), -limit, limit);
 }
 
-bool FanController::enableAuto(float pitchDeg, bool pitchValid, int rpm, bool rpmValid) {
+bool FanController::enableAuto(float pitchDeg, float rollDeg, bool imuValid, int rpm, bool rpmValid) {
   if (!rpmValid) {
     status_ = "Няма обороти по CAN";
     return false;
   }
-  if (!pitchValid) {
+  if (!imuValid) {
     status_ = "Няма данни от BNO085";
     return false;
   }
   // Базата е "какви биха били оборотите на равно" при текущия наклон
-  base_ = clampRpm(rpm - correctionFor(pitchDeg));
+  base_ = clampRpm(rpm - correctionFor(pitchDeg, rollDeg));
   auto_ = true;
+  returning_ = false;
   fault_ = false;
   noResponseCount_ = 0;
   status_ = "Автоматик включен";
   return true;
 }
 
-void FanController::disableAuto() {
+void FanController::disableAuto(bool returnToBase, bool rpmValid) {
   auto_ = false;
-  status_ = "Ръчен режим";
+  returning_ = returnToBase && rpmValid && !fault_;
+  noResponseCount_ = 0;
+  status_ = returning_ ? "Връщане към базата" : "Ръчен режим";
 }
 
 void FanController::adjustBase(int deltaRpm) {
@@ -82,6 +91,7 @@ void FanController::requestManualPress(int direction) {
   if (auto_ || pendingManual_ != 0) {
     return;
   }
+  returning_ = false;
   pendingManual_ = (direction > 0) ? 1 : -1;
 }
 
@@ -111,14 +121,32 @@ void FanController::checkResponse(int rpm, bool rpmValid) {
   noResponseCount_++;
   if (noResponseCount_ >= NO_RESPONSE_LIMIT) {
     auto_ = false;
+    returning_ = false;
     fault_ = true;
     status_ = "ГРЕШКА: няма реакция на бутоните";
   }
 }
 
-void FanController::update(uint32_t nowMs, float pitchDeg, bool pitchValid, int rpm, bool rpmValid) {
-  correction_ = pitchValid ? correctionFor(pitchDeg) : 0;
-  target_ = clampRpm(base_ + correction_);
+void FanController::stepTowards(int target, int rpm, uint32_t nowMs, const char* inRangeText) {
+  const int error = target - rpm;
+  const int tolerance = settings.rpmToleranceRpm;
+  if (error > tolerance) {
+    startPress(1, nowMs, rpm, true);
+    status_ = "Увеличавам";
+  } else if (error < -tolerance) {
+    startPress(-1, nowMs, rpm, true);
+    status_ = "Намалявам";
+  } else {
+    status_ = inRangeText;
+    if (returning_) {
+      returning_ = false;
+    }
+  }
+}
+
+void FanController::update(uint32_t nowMs, float pitchDeg, float rollDeg, bool imuValid, int rpm, bool rpmValid) {
+  correction_ = imuValid ? correctionFor(pitchDeg, rollDeg) : 0;
+  target_ = clampRpm(base_ + (auto_ ? correction_ : 0));
 
   if (state_ == FanState::Pressing) {
     if (nowMs - stateStartMs_ < static_cast<uint32_t>(settings.pressMs)) {
@@ -135,7 +163,7 @@ void FanController::update(uint32_t nowMs, float pitchDeg, bool pitchValid, int 
       return;
     }
     state_ = FanState::Idle;
-    if (pressAutomatic_ && auto_) {
+    if (pressAutomatic_ && (auto_ || returning_)) {
       checkResponse(rpm, rpmValid);
     }
   }
@@ -149,17 +177,23 @@ void FanController::update(uint32_t nowMs, float pitchDeg, bool pitchValid, int 
     return;
   }
 
-  if (!auto_) {
-    if (!fault_) {
-      status_ = "Ръчен режим";
+  if (returning_) {
+    if (!rpmValid) {
+      status_ = "Връщане: няма обороти по CAN";
+      return;
     }
+    stepTowards(clampRpm(base_), rpm, nowMs, "Върнато на базата");
     return;
+  }
+
+  if (!auto_) {
+    return;  // ръчен режим: остава последният текст на състоянието
   }
   if (!rpmValid) {
     status_ = "Пауза: няма обороти по CAN";
     return;
   }
-  if (!pitchValid) {
+  if (!imuValid) {
     status_ = "Пауза: няма данни от BNO085";
     return;
   }
@@ -167,16 +201,5 @@ void FanController::update(uint32_t nowMs, float pitchDeg, bool pitchValid, int 
     status_ = "Пауза: вентилаторът е спрян";
     return;
   }
-
-  const int error = target_ - rpm;
-  const int tolerance = settings.rpmToleranceRpm;
-  if (error > tolerance) {
-    startPress(1, nowMs, rpm, true);
-    status_ = "Увеличавам";
-  } else if (error < -tolerance) {
-    startPress(-1, nowMs, rpm, true);
-    status_ = "Намалявам";
-  } else {
-    status_ = "В норма";
-  }
+  stepTowards(target_, rpm, nowMs, "В норма");
 }

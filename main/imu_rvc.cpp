@@ -14,6 +14,11 @@ constexpr float DEG_PER_LSB = 0.01f;
 constexpr float RAD_TO_DEG = 57.29578f;
 constexpr float DEG_TO_RAD = 0.01745329f;
 constexpr const char* TAG = "imu";
+
+// Ъгъл на оста Y на сензора спрямо хоризонта (pitch около Y, roll около X)
+float yElevation(float pitchDeg, float rollDeg) {
+  return RAD_TO_DEG * std::asin(std::cos(pitchDeg * DEG_TO_RAD) * std::sin(rollDeg * DEG_TO_RAD));
+}
 }  // namespace
 
 bool ImuRvc::begin() {
@@ -36,21 +41,26 @@ bool ImuRvc::begin() {
   return true;
 }
 
-void ImuRvc::update(uint32_t nowMs, float filterTauS, float zeroDeg, int forwardAxis) {
+void ImuRvc::update(uint32_t nowMs, float filterTauS, float pitchZeroDeg, float rollZeroDeg, int forwardAxis) {
   if (!started_) {
     return;
   }
+  tauS_ = filterTauS;
+  pitchZero_ = pitchZeroDeg;
+  rollZero_ = rollZeroDeg;
+  axis_ = forwardAxis;
+
   uint8_t chunk[64];
   int count = 0;
   while ((count = uart_read_bytes(IMU_UART, chunk, sizeof(chunk), 0)) > 0) {
     for (int i = 0; i < count; ++i) {
-      feed(chunk[i], nowMs, filterTauS, zeroDeg, forwardAxis);
+      feed(chunk[i], nowMs);
     }
   }
 }
 
 // Кадър: AA AA | индекс | yaw | pitch | roll | ax | ay | az (int16 LE) | MI | MR | резерв | сума
-void ImuRvc::feed(uint8_t byte, uint32_t nowMs, float filterTauS, float zeroDeg, int forwardAxis) {
+void ImuRvc::feed(uint8_t byte, uint32_t nowMs) {
   if (frameLength_ < 2) {
     if (byte == 0xAA) {
       frame_[frameLength_++] = byte;
@@ -74,42 +84,52 @@ void ImuRvc::feed(uint8_t byte, uint32_t nowMs, float filterTauS, float zeroDeg,
     errorCount_++;
     return;
   }
-  processFrame(nowMs, filterTauS, zeroDeg, forwardAxis);
+  processFrame(nowMs);
 }
 
-void ImuRvc::processFrame(uint32_t nowMs, float filterTauS, float zeroDeg, int forwardAxis) {
+void ImuRvc::processFrame(uint32_t nowMs) {
   const auto readInt16 = [this](size_t index) {
     return static_cast<int16_t>(frame_[index] | (frame_[index + 1] << 8));
   };
   const float pitch = readInt16(5) * DEG_PER_LSB;
   const float roll = readInt16(7) * DEG_PER_LSB;
+  const float xElev = -pitch;                     // ъгъл на оста X спрямо хоризонта
+  const float yElev = yElevation(pitch, roll);    // ъгъл на оста Y спрямо хоризонта
 
-  // Ъгъл на оста "напред" спрямо хоризонта
-  float elevationDeg = 0.0f;
-  switch (forwardAxis) {
+  // Напред по избраната ос; встрани - по другата
+  float forwardDeg = 0.0f;
+  float sideDeg = 0.0f;
+  switch (axis_) {
     case AXIS_POS_X:
-      elevationDeg = -pitch;
+      forwardDeg = xElev;
+      sideDeg = yElev;
       break;
     case AXIS_NEG_X:
-      elevationDeg = pitch;
+      forwardDeg = -xElev;
+      sideDeg = -yElev;
       break;
     case AXIS_POS_Y:
-      elevationDeg = RAD_TO_DEG * std::asin(std::cos(pitch * DEG_TO_RAD) * std::sin(roll * DEG_TO_RAD));
+      forwardDeg = yElev;
+      sideDeg = -xElev;
       break;
     default:
-      elevationDeg = -RAD_TO_DEG * std::asin(std::cos(pitch * DEG_TO_RAD) * std::sin(roll * DEG_TO_RAD));
+      forwardDeg = -yElev;
+      sideDeg = xElev;
       break;
   }
 
   const float dt = (nowMs - lastSampleMs_) / 1000.0f;
-  if (!haveSample_ || dt > 1.0f || filterTauS <= 0.0f) {
-    rawFilteredDeg_ = elevationDeg;
+  if (!haveSample_ || dt > 1.0f || tauS_ <= 0.0f) {
+    rawFilteredPitch_ = forwardDeg;
+    rawFilteredRoll_ = sideDeg;
   } else {
-    const float alpha = dt / (filterTauS + dt);
-    rawFilteredDeg_ += alpha * (elevationDeg - rawFilteredDeg_);
+    const float alpha = dt / (tauS_ + dt);
+    rawFilteredPitch_ += alpha * (forwardDeg - rawFilteredPitch_);
+    rawFilteredRoll_ += alpha * (sideDeg - rawFilteredRoll_);
   }
 
-  pitchDeg_ = rawFilteredDeg_ - zeroDeg;
+  pitchDeg_ = rawFilteredPitch_ - pitchZero_;
+  rollDeg_ = rawFilteredRoll_ - rollZero_;
   lastSampleMs_ = nowMs;
   haveSample_ = true;
   frameCount_++;

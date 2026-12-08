@@ -19,10 +19,12 @@ struct CropProfile {
   int32_t baseRpm;              // обороти на равно място (последна стойност за тази култура)
   int32_t minRpm;               // долна граница на целта
   int32_t maxRpm;               // горна граница на целта
-  int32_t gainUpRpmPerDeg;      // с колко RPM се намалява за 1 градус нагоре
-  int32_t gainDownRpmPerDeg;    // с колко RPM се увеличава за 1 градус надолу
-  int32_t angleDeadbandTenths;  // мъртва зона на наклона, 0.1 градуса
-  int32_t maxCorrectionRpm;     // максимална корекция спрямо базата
+  int32_t gainUpRpmPerDeg;      // нагоре: с колко RPM се НАМАЛЯВА за 1 градус (отрицателно = увеличава)
+  int32_t gainDownRpmPerDeg;    // надолу: с колко RPM се УВЕЛИЧАВА за 1 градус (отрицателно = намалява)
+  int32_t angleDeadbandTenths;  // мъртва зона на тангажа, 0.1 градуса
+  int32_t gainSideRpmPerDeg;    // страничен наклон: с колко RPM се НАМАЛЯВА за 1 градус над прага
+  int32_t sideDeadbandTenths;   // праг на страничния наклон, 0.1 градуса
+  int32_t maxCorrectionRpm;     // максимална обща корекция спрямо базата
 };
 
 struct Settings {
@@ -36,7 +38,10 @@ struct Settings {
   int32_t settleMs;             // изчакване след автоматично натискане
   int32_t filterTenthsS;        // времеконстанта на филтъра за наклона, 0.1 s
   int32_t forwardAxis;          // ForwardAxis
-  int32_t pitchZeroHundredths;  // нула на наклона, 0.01 градуса
+  int32_t pitchZeroHundredths;  // нула на тангажа, 0.01 градуса
+  int32_t rollZeroHundredths;   // нула на крена, 0.01 градуса
+  int32_t pulsesPerRev;         // импулси на оборот от индуктивния датчик
+  int32_t returnToBase;         // 1 = при изключване на АВТОМАТИК върни на базовите обороти
 };
 
 extern Settings settings;

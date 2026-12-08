@@ -7,20 +7,20 @@
 #include "nvs_flash.h"
 
 namespace {
-constexpr int32_t SETTINGS_VERSION = 3;
+constexpr int32_t SETTINGS_VERSION = 4;
 constexpr const char* NVS_NAMESPACE = "fanctl";
 constexpr const char* NVS_KEY = "cfg";
 constexpr const char* TAG = "settings";
 
 // Начални стойности по култури - ОРИЕНТИРОВЪЧНИ, настройват се на място.
-// {база, мин, макс, нагоре об/гр, надолу об/гр, мъртва зона 0.1 гр, макс. корекция}
+// {база, мин, макс, нагоре, надолу, мъртва зона 0.1гр, странично, праг страничен 0.1гр, макс. корекция}
 constexpr CropProfile DEFAULT_PROFILES[PROFILE_COUNT] = {
-    {900, 500, 1200, 15, 15, 10, 150},   // Пшеница
-    {850, 500, 1150, 15, 15, 10, 150},   // Ечемик
-    {750, 400, 1050, 12, 12, 10, 120},   // Слънчоглед
-    {1000, 600, 1250, 15, 15, 10, 150},  // Царевица
-    {600, 350, 900, 10, 10, 10, 100},    // Рапица
-    {850, 500, 1100, 12, 12, 10, 120},   // Соя
+    {900, 500, 1200, 15, 15, 10, 10, 30, 150},   // Пшеница
+    {850, 500, 1150, 15, 15, 10, 10, 30, 150},   // Ечемик
+    {750, 400, 1050, 12, 12, 10, 8, 30, 120},    // Слънчоглед
+    {1000, 600, 1250, 15, 15, 10, 10, 30, 150},  // Царевица
+    {600, 350, 900, 10, 10, 10, 8, 30, 100},     // Рапица
+    {850, 500, 1100, 12, 12, 10, 8, 30, 120},    // Соя
 };
 }  // namespace
 
@@ -58,6 +58,9 @@ void settingsDefaults(Settings& target) {
   target.filterTenthsS = 20;  // 2.0 s
   target.forwardAxis = AXIS_POS_X;
   target.pitchZeroHundredths = 0;
+  target.rollZeroHundredths = 0;
+  target.pulsesPerRev = 1;
+  target.returnToBase = 1;
 }
 
 void settingsLoad() {
@@ -85,6 +88,7 @@ void settingsLoad() {
     ESP_LOGI(TAG, "Фабрични настройки");
   }
   activeProfile();  // проверява индекса
+  settings.pulsesPerRev = std::clamp<int32_t>(settings.pulsesPerRev, 1, 100);
 }
 
 void settingsSave() {

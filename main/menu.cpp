@@ -8,11 +8,14 @@
 namespace {
 
 const char* const AXIS_NAMES[AXIS_COUNT] = {"+X", "-X", "+Y", "-Y"};
+const char* const YES_NO[2] = {"Не", "Да"};
 
 // Стойности на активната култура
 int32_t* profileGainUp() { return &activeProfile().gainUpRpmPerDeg; }
 int32_t* profileGainDown() { return &activeProfile().gainDownRpmPerDeg; }
 int32_t* profileDeadband() { return &activeProfile().angleDeadbandTenths; }
+int32_t* profileGainSide() { return &activeProfile().gainSideRpmPerDeg; }
+int32_t* profileSideDeadband() { return &activeProfile().sideDeadbandTenths; }
 int32_t* profileMaxCorrection() { return &activeProfile().maxCorrectionRpm; }
 int32_t* profileMinRpm() { return &activeProfile().minRpm; }
 int32_t* profileMaxRpm() { return &activeProfile().maxRpm; }
@@ -24,21 +27,28 @@ int32_t* pressMs() { return &settings.pressMs; }
 int32_t* settleMs() { return &settings.settleMs; }
 int32_t* filterTenths() { return &settings.filterTenthsS; }
 int32_t* forwardAxis() { return &settings.forwardAxis; }
+int32_t* pulsesPerRev() { return &settings.pulsesPerRev; }
+int32_t* returnToBase() { return &settings.returnToBase; }
 
 const MenuItem MENU_ITEMS[] = {
     {"Култура", activeIndex, 0, PROFILE_COUNT - 1, 1, 0, "", PROFILE_NAMES, MenuAction::Saved},
-    {"Нагоре: намали", profileGainUp, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Надолу: увеличи", profileGainDown, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
-    {"Мъртва зона", profileDeadband, 0, 50, 1, 1, "гр", nullptr, MenuAction::Saved},
+    {"Нагоре: намали", profileGainUp, -100, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
+    {"Надолу: увеличи", profileGainDown, -100, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
+    {"Мъртва зона тангаж", profileDeadband, 0, 50, 1, 1, "гр", nullptr, MenuAction::Saved},
+    {"Странично: намали", profileGainSide, 0, 100, 1, 0, "об/гр", nullptr, MenuAction::Saved},
+    {"Странично: праг", profileSideDeadband, 0, 150, 5, 1, "гр", nullptr, MenuAction::Saved},
     {"Макс. корекция", profileMaxCorrection, 0, 500, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Мин. обороти", profileMinRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Макс. обороти", profileMaxRpm, 0, 2000, 10, 0, "об", nullptr, MenuAction::Saved},
     {"Култура: начални", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::ProfileReset},
+    {"Връщане на базата", returnToBase, 0, 1, 1, 0, "", YES_NO, MenuAction::Saved},
     {"Толеранс", tolerance, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
     {"Стъпка на базата", baseStep, 5, 200, 5, 0, "об", nullptr, MenuAction::Saved},
     {"Натискане", pressMs, 50, 1000, 10, 0, "ms", nullptr, MenuAction::Saved},
     {"Изчакване", settleMs, 300, 10000, 100, 0, "ms", nullptr, MenuAction::Saved},
     {"Филтър наклон", filterTenths, 0, 100, 1, 1, "s", nullptr, MenuAction::Saved},
+    {"Импулси/оборот", pulsesPerRev, 1, 100, 1, 0, "", nullptr, MenuAction::Saved},
+    {"Калибр. импулси", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::CalibratePulses},
     {"Ос напред", forwardAxis, 0, AXIS_COUNT - 1, 1, 0, "", AXIS_NAMES, MenuAction::AxisChanged},
     {"Нула (равно място)", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::ZeroLevel},
     {"Нула с обръщане", nullptr, 0, 0, 0, 0, "", nullptr, MenuAction::CalibrateFirst},

@@ -1,0 +1,1579 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T18:15:14",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "rsm161_fan_jlc.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 1 [Net-(R1-Pad1)] на U4",
+                    "pos": {
+                        "x": 189.0,
+                        "y": 141.0
+                    },
+                    "uuid": "45dfda1c-eb15-41c9-853d-7a524ef57dc1"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 2 [GND] на U4",
+                    "pos": {
+                        "x": 189.0,
+                        "y": 138.46
+                    },
+                    "uuid": "7ea0e150-da8a-438b-9db1-26175e2ffc4f"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 1 [/VIN_P] на U3",
+                    "pos": {
+                        "x": 191.0,
+                        "y": 120.0
+                    },
+                    "uuid": "a07fb3bd-e9bc-4391-bb06-6eac8c64886b"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 2 [GND] на U3",
+                    "pos": {
+                        "x": 188.46,
+                        "y": 120.0
+                    },
+                    "uuid": "54d1d741-3406-44a5-92f2-ce3673e9e818"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 3 [+5V] на U3",
+                    "pos": {
+                        "x": 185.92,
+                        "y": 120.0
+                    },
+                    "uuid": "6b0ea5ec-de17-4aeb-ad01-80bccfb5c4bc"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 1 [/VIN_P] на C1",
+                    "pos": {
+                        "x": 189.0,
+                        "y": 132.0
+                    },
+                    "uuid": "2bf0b52a-0d74-4465-a1ab-51d6ecee8509"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 2 [GND] на C1",
+                    "pos": {
+                        "x": 192.5,
+                        "y": 132.0
+                    },
+                    "uuid": "1794176b-b95e-4c82-be2e-c22d6c449d22"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 1 [+3V3] на U1",
+                    "pos": {
+                        "x": 175.86,
+                        "y": 149.86
+                    },
+                    "uuid": "9b4f7ca1-4620-4e05-9024-355ad34d7037"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 2 [unconnected-(U1-EN-Pad2)] на U1",
+                    "pos": {
+                        "x": 173.32,
+                        "y": 149.86
+                    },
+                    "uuid": "b38409d2-f174-47e7-ad0e-b4a02c43abf7"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 3 [/BTN_MINUS] на U1",
+                    "pos": {
+                        "x": 170.78,
+                        "y": 149.86
+                    },
+                    "uuid": "38fd6d1e-4c91-45f9-8039-4257831797c3"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 4 [/ENC_B] на U1",
+                    "pos": {
+                        "x": 168.24,
+                        "y": 149.86
+                    },
+                    "uuid": "1c9d2ab5-fb24-4dec-ba0a-74bbeb353cf2"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 5 [/CAN_RX] на U1",
+                    "pos": {
+                        "x": 165.7,
+                        "y": 149.86
+                    },
+                    "uuid": "0b559b28-42dd-47ba-ab79-a3e80ad62cd2"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 6 [/ENC_A] на U1",
+                    "pos": {
+                        "x": 163.16,
+                        "y": 149.86
+                    },
+                    "uuid": "c4552bc7-0a8c-4f57-ba6a-6e31c15259f7"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 7 [/RPM_PULSE] на U1",
+                    "pos": {
+                        "x": 160.62,
+                        "y": 149.86
+                    },
+                    "uuid": "ae061563-4433-46c2-8aae-b53672450eaa"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 8 [/FAN_DOWN] на U1",
+                    "pos": {
+                        "x": 158.08,
+                        "y": 149.86
+                    },
+                    "uuid": "8f9b95a2-15b7-4d34-a94c-2e3ac3da6d25"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 9 [/LCD_D3] на U1",
+                    "pos": {
+                        "x": 155.54,
+                        "y": 149.86
+                    },
+                    "uuid": "f49ae964-ec18-4f0c-b7b9-808dd14e8e4b"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 10 [/LCD_D2] на U1",
+                    "pos": {
+                        "x": 153.0,
+                        "y": 149.86
+                    },
+                    "uuid": "74e1b115-6e1a-4453-be02-2decbccaeb91"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 11 [/LCD_D6] на U1",
+                    "pos": {
+                        "x": 150.46,
+                        "y": 149.86
+                    },
+                    "uuid": "3e2dfbb2-1f78-4632-ad76-674a350a5ee1"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 12 [/LCD_D7] на U1",
+                    "pos": {
+                        "x": 147.92,
+                        "y": 149.86
+                    },
+                    "uuid": "4ff55092-bd70-4eab-9f42-187d801af73c"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 13 [/FAN_UP] на U1",
+                    "pos": {
+                        "x": 145.38,
+                        "y": 149.86
+                    },
+                    "uuid": "e03c74da-38f8-40ea-8134-27a8dfd5b1fc"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 14 [GND] на U1",
+                    "pos": {
+                        "x": 142.84,
+                        "y": 149.86
+                    },
+                    "uuid": "800759bc-65c1-41cb-8a62-a11c27bfdb15"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 15 [/LCD_D1] на U1",
+                    "pos": {
+                        "x": 140.3,
+                        "y": 149.86
+                    },
+                    "uuid": "1d26effe-b68c-45be-ab46-7e103e4fd708"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 16 [unconnected-(U1-SD2-Pad16)] на U1",
+                    "pos": {
+                        "x": 137.76,
+                        "y": 149.86
+                    },
+                    "uuid": "48e9cffe-8632-405a-bb24-34eee7e6bb61"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 17 [unconnected-(U1-SD3-Pad17)] на U1",
+                    "pos": {
+                        "x": 135.22,
+                        "y": 149.86
+                    },
+                    "uuid": "38dbd77e-43dc-4a52-8bb9-86e014f156c4"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 18 [unconnected-(U1-CMD-Pad18)] на U1",
+                    "pos": {
+                        "x": 132.68,
+                        "y": 149.86
+                    },
+                    "uuid": "40a0f56a-21e9-4019-a953-9612feefcb4c"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 19 [+5V] на U1",
+                    "pos": {
+                        "x": 130.14,
+                        "y": 149.86
+                    },
+                    "uuid": "0e1cf078-d276-4ab4-87a7-1a1550d4cffa"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 20 [GND] на U1",
+                    "pos": {
+                        "x": 175.86,
+                        "y": 124.46
+                    },
+                    "uuid": "1cf7292b-6377-4980-b99d-bd236fa2b7ce"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 21 [/LCD_D0] на U1",
+                    "pos": {
+                        "x": 173.32,
+                        "y": 124.46
+                    },
+                    "uuid": "0010cfbe-0120-434d-9ccb-71032843fcfb"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 22 [/LCD_RST] на U1",
+                    "pos": {
+                        "x": 170.78,
+                        "y": 124.46
+                    },
+                    "uuid": "955eb825-538f-4f6b-b943-ca48d45a0322"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 23 [unconnected-(U1-TX/IO1-Pad23)] на U1",
+                    "pos": {
+                        "x": 168.24,
+                        "y": 124.46
+                    },
+                    "uuid": "d5fbe914-b84b-41d7-860b-1b85982fe7b6"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 24 [unconnected-(U1-RX/IO3-Pad24)] на U1",
+                    "pos": {
+                        "x": 165.7,
+                        "y": 124.46
+                    },
+                    "uuid": "2b5c0f61-004c-4ea5-8476-42b001a27781"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 25 [/IMU_TX] на U1",
+                    "pos": {
+                        "x": 163.16,
+                        "y": 124.46
+                    },
+                    "uuid": "971e1972-1500-4686-8945-d2b2d6506328"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 26 [GND] на U1",
+                    "pos": {
+                        "x": 160.62,
+                        "y": 124.46
+                    },
+                    "uuid": "45d63670-ccfe-4841-a238-212cec980dba"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 27 [/BTN_PLUS] на U1",
+                    "pos": {
+                        "x": 158.08,
+                        "y": 124.46
+                    },
+                    "uuid": "8f42dd68-dfd9-46af-9a01-83f09f6a8c12"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 28 [/ENC_SW] на U1",
+                    "pos": {
+                        "x": 155.54,
+                        "y": 124.46
+                    },
+                    "uuid": "e4e9f3e1-4e2f-44d9-a866-6abf92b8168f"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 29 [/LCD_CS] на U1",
+                    "pos": {
+                        "x": 153.0,
+                        "y": 124.46
+                    },
+                    "uuid": "a80ca74d-94f0-40f4-80de-ce0fad46c627"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 30 [/LCD_D4] на U1",
+                    "pos": {
+                        "x": 150.46,
+                        "y": 124.46
+                    },
+                    "uuid": "77182aed-6246-4abb-b347-340a720231ed"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 31 [/LCD_D5] на U1",
+                    "pos": {
+                        "x": 147.92,
+                        "y": 124.46
+                    },
+                    "uuid": "dc16d608-80b3-4d76-ae23-8f24fea78101"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 32 [/LCD_WR] на U1",
+                    "pos": {
+                        "x": 145.38,
+                        "y": 124.46
+                    },
+                    "uuid": "e57bbef2-aa9c-4fc9-8ba7-e21e770c44ba"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 33 [unconnected-(U1-IO0-Pad33)] на U1",
+                    "pos": {
+                        "x": 142.84,
+                        "y": 124.46
+                    },
+                    "uuid": "4a35e0e5-1af1-4c79-b971-ebed7df61098"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 34 [unconnected-(U1-IO2-Pad34)] на U1",
+                    "pos": {
+                        "x": 140.3,
+                        "y": 124.46
+                    },
+                    "uuid": "a5d50964-6d57-4fc7-a15d-2f37858635ea"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 35 [/LCD_RS] на U1",
+                    "pos": {
+                        "x": 137.76,
+                        "y": 124.46
+                    },
+                    "uuid": "946e6285-5769-4264-9781-da0598276b2d"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 36 [unconnected-(U1-SD1-Pad36)] на U1",
+                    "pos": {
+                        "x": 135.22,
+                        "y": 124.46
+                    },
+                    "uuid": "7751ac47-053d-45fd-9372-d47480f1402d"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 37 [unconnected-(U1-SD0-Pad37)] на U1",
+                    "pos": {
+                        "x": 132.68,
+                        "y": 124.46
+                    },
+                    "uuid": "c0112ab4-8a21-4fc8-a9be-340154d8ca46"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 38 [unconnected-(U1-CLK-Pad38)] на U1",
+                    "pos": {
+                        "x": 130.14,
+                        "y": 124.46
+                    },
+                    "uuid": "3fcb803a-8f48-4dfd-94fa-9a6d79bb381b"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 1 [Net-(R2-Pad1)] на U5",
+                    "pos": {
+                        "x": 189.0,
+                        "y": 150.0
+                    },
+                    "uuid": "f7373508-aee4-4bf6-b3ba-4d7a48b02261"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "PTH конт. площадка 2 [GND] на U5",
+                    "pos": {
+                        "x": 189.0,
+                        "y": 147.46
+                    },
+                    "uuid": "40804905-26f9-4a2e-8971-85b0f63ebc17"
+                },
+                {
+                    "description": "Отпечатък DS1",
+                    "pos": {
+                        "x": 152.4,
+                        "y": 113.03
+                    },
+                    "uuid": "34395bae-c276-43c7-ad28-a032b1c500fc"
+                }
+            ],
+            "severity": "error",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "Термично облекчение връзка до зона непълен (слой F.Cu; 1 спици, свързани с изолиран остров)",
+            "items": [
+                {
+                    "description": "Зона [GND] на F.Cu, приоритет 0",
+                    "pos": {
+                        "x": 99.95,
+                        "y": 99.95
+                    },
+                    "uuid": "46917110-6e2b-4134-89e5-51fe558c8cab"
+                },
+                {
+                    "description": "PTH конт. площадка 14 [GND] на U1",
+                    "pos": {
+                        "x": 142.84,
+                        "y": 149.86
+                    },
+                    "uuid": "800759bc-65c1-41cb-8a62-a11c27bfdb15"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "a45655a9-3b41-4b9b-88ac-a84cc75247a5"
+                },
+                {
+                    "description": "Обозначение поле на H2",
+                    "pos": {
+                        "x": 206.0,
+                        "y": 99.85
+                    },
+                    "uuid": "de23691e-b1c1-4eaa-aff5-003b3beb8715"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "a45655a9-3b41-4b9b-88ac-a84cc75247a5"
+                },
+                {
+                    "description": "Обозначение поле на H1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 99.85
+                    },
+                    "uuid": "cbb67770-393c-4c93-a4c8-76b2226c0392"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Сегмент на DS1 на F.Silkscreen",
+                    "pos": {
+                        "x": 193.17,
+                        "y": 148.34
+                    },
+                    "uuid": "09245d32-e140-4335-81e6-19f75ae22e2a"
+                },
+                {
+                    "description": "PTH конт. площадка 2 [GND] на C1",
+                    "pos": {
+                        "x": 192.5,
+                        "y": 132.0
+                    },
+                    "uuid": "1794176b-b95e-4c82-be2e-c22d6c449d22"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на D2 на B.Silkscreen",
+                    "pos": {
+                        "x": 185.49,
+                        "y": 117.15
+                    },
+                    "uuid": "4ac7d2db-8044-4f4a-969d-d43c3c8fe51d"
+                },
+                {
+                    "description": "Обозначение поле на U3",
+                    "pos": {
+                        "x": 188.46,
+                        "y": 116.94
+                    },
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на D2",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 118.0
+                    },
+                    "uuid": "0b69e148-b568-4cf0-8273-acab1659af8f"
+                },
+                {
+                    "description": "Сегмент на U3 на B.Silkscreen",
+                    "pos": {
+                        "x": 194.27,
+                        "y": 117.94
+                    },
+                    "uuid": "b2b135d7-78b7-4e2a-8d66-68f5c0541dd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на J1 на B.Silkscreen",
+                    "pos": {
+                        "x": 198.68,
+                        "y": 109.34
+                    },
+                    "uuid": "11d1d70d-b334-45b6-b2af-f6bd2bdbeb3b"
+                },
+                {
+                    "description": "Обозначение поле на C3",
+                    "pos": {
+                        "x": 198.85,
+                        "y": 128.5
+                    },
+                    "uuid": "17e94dad-dfa4-4cf8-808b-e6f889cda3a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на J1 на B.Silkscreen",
+                    "pos": {
+                        "x": 198.68,
+                        "y": 109.34
+                    },
+                    "uuid": "11d1d70d-b334-45b6-b2af-f6bd2bdbeb3b"
+                },
+                {
+                    "description": "Обозначение поле на C2",
+                    "pos": {
+                        "x": 198.85,
+                        "y": 121.0
+                    },
+                    "uuid": "91b56023-7823-4525-b187-0ff69a33bc89"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на R2",
+                    "pos": {
+                        "x": 182.0,
+                        "y": 156.33
+                    },
+                    "uuid": "0e4890ad-943d-4ba4-9e8b-8ba1a0521ba9"
+                },
+                {
+                    "description": "Обозначение поле на R4",
+                    "pos": {
+                        "x": 182.0,
+                        "y": 156.17
+                    },
+                    "uuid": "3854e94d-6d3f-4899-b75f-ac5edf4b5da7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на D4 на B.Silkscreen",
+                    "pos": {
+                        "x": 187.64,
+                        "y": 175.0
+                    },
+                    "uuid": "3ce24d55-2546-4955-b001-414b4d7993c6"
+                },
+                {
+                    "description": "Обозначение поле на D3",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 174.5
+                    },
+                    "uuid": "680b0ded-88c9-4caa-b854-025a3fd3fd58"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Сегмент на U4 на B.Silkscreen",
+                    "pos": {
+                        "x": 190.16,
+                        "y": 142.33
+                    },
+                    "uuid": "0c594b4b-a0e1-4d32-ab4e-ebaf66e5d4fb"
+                },
+                {
+                    "description": "Обозначение поле на C1",
+                    "pos": {
+                        "x": 190.75,
+                        "y": 137.25
+                    },
+                    "uuid": "7d01d443-5bb9-40f1-9aee-758906a2ec34"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на C1",
+                    "pos": {
+                        "x": 190.75,
+                        "y": 137.25
+                    },
+                    "uuid": "7d01d443-5bb9-40f1-9aee-758906a2ec34"
+                },
+                {
+                    "description": "Сегмент на U4 на B.Silkscreen",
+                    "pos": {
+                        "x": 190.16,
+                        "y": 137.13
+                    },
+                    "uuid": "a3082a64-38fa-4678-b569-08e323c371f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на D5",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 181.5
+                    },
+                    "uuid": "025c285c-ad6a-49ac-984d-cfc72aa962dd"
+                },
+                {
+                    "description": "Сегмент на D6 на B.Silkscreen",
+                    "pos": {
+                        "x": 187.64,
+                        "y": 182.0
+                    },
+                    "uuid": "e7d0aecb-6b9f-4879-93e3-3b67d52ee016"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Обозначение поле на D4",
+                    "pos": {
+                        "x": 190.0,
+                        "y": 178.0
+                    },
+                    "uuid": "0692b526-a472-4b1a-8996-e226c98516ea"
+                },
+                {
+                    "description": "Сегмент на D5 на B.Silkscreen",
+                    "pos": {
+                        "x": 187.64,
+                        "y": 178.5
+                    },
+                    "uuid": "77683e67-6d10-4b45-b882-f77e4c4e9244"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Сегмент на D2 на B.Silkscreen",
+                    "pos": {
+                        "x": 185.49,
+                        "y": 113.85
+                    },
+                    "uuid": "db200327-8d3c-4ac3-a5db-835c6ec16a0e"
+                },
+                {
+                    "description": "PTH конт. площадка 13 [/LCD_RST] на DS1",
+                    "pos": {
+                        "x": 185.42,
+                        "y": 113.03
+                    },
+                    "uuid": "42cf2c07-5d55-4b61-92dd-ba0a28a18c73"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Сегмент на D2 на B.Silkscreen",
+                    "pos": {
+                        "x": 185.49,
+                        "y": 113.85
+                    },
+                    "uuid": "db200327-8d3c-4ac3-a5db-835c6ec16a0e"
+                },
+                {
+                    "description": "PTH конт. площадка 14 [unconnected-(DS1-A5-Pad14)] на DS1",
+                    "pos": {
+                        "x": 187.96,
+                        "y": 113.03
+                    },
+                    "uuid": "d73b77fa-812f-4dd6-b8c2-7280866670bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Обозначение поле на U3",
+                    "pos": {
+                        "x": 188.46,
+                        "y": 116.94
+                    },
+                    "uuid": "af7d5678-a93b-48c4-966d-9dec5e1a0ab1"
+                },
+                {
+                    "description": "Конт. площадка 1 [/VIN_P] на D2 на B.Cu",
+                    "pos": {
+                        "x": 187.5,
+                        "y": 115.5
+                    },
+                    "uuid": "f5676a2f-824d-4b40-bdf3-ebec6791d549"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Сегмент на D2 на B.Silkscreen",
+                    "pos": {
+                        "x": 185.49,
+                        "y": 117.15
+                    },
+                    "uuid": "044d2b7c-7372-43bf-85f6-7f638e95fad0"
+                },
+                {
+                    "description": "PTH конт. площадка 13 [/LCD_RST] на DS1",
+                    "pos": {
+                        "x": 185.42,
+                        "y": 113.03
+                    },
+                    "uuid": "42cf2c07-5d55-4b61-92dd-ba0a28a18c73"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Обозначение поле на J1",
+                    "pos": {
+                        "x": 197.68,
+                        "y": 119.62
+                    },
+                    "uuid": "00cfc54c-2ac2-4081-beaf-6977ec760338"
+                },
+                {
+                    "description": "Конт. площадка 2 [GND] на C2 на B.Cu",
+                    "pos": {
+                        "x": 197.0,
+                        "y": 119.4375
+                    },
+                    "uuid": "5a50af7d-4eb1-4ad6-be25-e64eedba46f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Обозначение поле на J8",
+                    "pos": {
+                        "x": 197.68,
+                        "y": 172.54
+                    },
+                    "uuid": "c35b328e-551b-4d2f-a8be-e8a62e782187"
+                },
+                {
+                    "description": "Конт. площадка 2 [/RPM_IN+] на R10 на B.Cu",
+                    "pos": {
+                        "x": 197.05,
+                        "y": 174.0
+                    },
+                    "uuid": "3f5ff3fd-eb53-46bf-9e84-7c71892993fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

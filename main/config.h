@@ -31,13 +31,16 @@ constexpr int PIN_IMU_RX = 21;
 
 // ======================= CAN (SN65HVD230, само слушане) =======================
 constexpr int PIN_CAN_RX = 34;  // R (CRX) на трансивъра
-constexpr int PIN_CAN_TX = 32;  // НЕ се свързва (резерв). CTX на модула -> 3.3V на платката
+constexpr int PIN_CAN_TX = 2;   // НЕ се свързва. Драйверът иска изход; CTX на модула -> 3.3V на платката
 constexpr uint32_t CAN_ID_FAN_RPM = 0x18FFB5F6;  // байт 0-1 = обороти, little endian
 constexpr uint32_t CAN_TIMEOUT_MS = 1000;
 
 // ======================= Оптрони към бутоните на клавиатурата =======================
 constexpr int PIN_FAN_UP = 12;   // strap MTDI: pull-down 10k на платката го държи LOW при старт
 constexpr int PIN_FAN_DOWN = 33;
+
+// ======================= Индуктивен датчик на вентилатора (през компаратор) =======================
+constexpr int PIN_RPM_SENSOR = 32;  // импулси от LM393 (open collector, pull-up 10k към 3.3V)
 
 // ======================= Енкодер и бутони =======================
 constexpr int PIN_ENC_A = 35;   // CLK (KY-040 има собствени pull-up, захрани го от 3.3V)

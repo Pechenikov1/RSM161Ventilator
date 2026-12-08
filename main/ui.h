@@ -4,14 +4,19 @@ class Menu;
 
 struct MainScreenData {
   bool autoMode;
+  bool returning;
   bool fault;
   bool canOk;
   bool imuOk;
-  int rpm;
+  bool actualOk;         // има ли сигнал от индуктивния датчик
+  int setRpm;            // зададени обороти (CAN)
+  int actualRpm;         // реални обороти (датчик)
   int targetRpm;
   int baseRpm;
   int correctionRpm;
   float pitchDeg;
+  float rollDeg;
+  bool sideStrong;       // крен над прага -> намаляване
   const char* directionText;
   const char* statusText;
   const char* profileName;

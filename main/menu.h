@@ -10,6 +10,7 @@ enum class MenuAction : uint8_t {
   ZeroLevel,        // нула на равно място
   CalibrateFirst,   // нула с обръщане: първо измерване
   CalibrateSecond,  // нула с обръщане: второ измерване
+  CalibratePulses,  // импулси/оборот от реалните и зададените обороти
   ProfileReset,     // връща текущата култура към началните стойности
   FactoryReset,
   Exit,

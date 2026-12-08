@@ -4,16 +4,17 @@
 
 enum class FanState : uint8_t { Idle, Pressing, Settling };
 
-// Натиска бутоните +/- на клавиатурата (през оптроните), докато оборотите
-// достигнат целта: цел = база + корекция(наклон).
+// Натиска бутоните +/- на клавиатурата (през оптроните), докато зададените
+// обороти (CAN) стигнат целта: цел = база + корекция(тангаж, крен).
 class FanController {
  public:
   void begin();
-  void update(uint32_t nowMs, float pitchDeg, bool pitchValid, int rpm, bool rpmValid);
+  void update(uint32_t nowMs, float pitchDeg, float rollDeg, bool imuValid, int rpm, bool rpmValid);
 
-  bool enableAuto(float pitchDeg, bool pitchValid, int rpm, bool rpmValid);
-  void disableAuto();
+  bool enableAuto(float pitchDeg, float rollDeg, bool imuValid, int rpm, bool rpmValid);
+  void disableAuto(bool returnToBase, bool rpmValid);
   bool isAuto() const { return auto_; }
+  bool isReturning() const { return returning_; }
   bool hasFault() const { return fault_; }
 
   void adjustBase(int deltaRpm);
@@ -26,14 +27,17 @@ class FanController {
   FanState state() const { return state_; }
   const char* statusText() const { return status_; }
 
+  int correctionFor(float pitchDeg, float rollDeg) const;
+
  private:
-  int correctionFor(float pitchDeg) const;
   int clampRpm(int rpm) const;
   void startPress(int direction, uint32_t nowMs, int rpm, bool automatic);
   void releaseOutputs();
   void checkResponse(int rpm, bool rpmValid);
+  void stepTowards(int target, int rpm, uint32_t nowMs, const char* inRangeText);
 
   bool auto_ = false;
+  bool returning_ = false;
   bool fault_ = false;
   FanState state_ = FanState::Idle;
   int base_ = 0;

@@ -4,6 +4,7 @@ idf_component_register(
         "settings.cpp"
         "can_rpm.cpp"
         "imu_rvc.cpp"
+        "rpm_sensor.cpp"
         "fan_control.cpp"
         "input.cpp"
         "menu.cpp"
